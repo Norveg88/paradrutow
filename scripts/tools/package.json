@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Narzędzia pomocnicze Para Drutów (tylko lokalnie)",
+  "dependencies": {
+    "sharp": "0.33.5"
+  }
+}
