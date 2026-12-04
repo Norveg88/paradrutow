@@ -58,6 +58,7 @@ const HOME = {
   // Полка книг: на польской главной — польские издания, на остальных — английские
   books: {
     pl:    [['book14', 'Dziewiarskie „dlaczego”'], ['book13', 'Sekretne życie włóczki'], ['book11', 'Dom na drutach'], ['book8', 'Sweter z historią']],
+    de:    [['book16', 'Das Strick-Warum'], ['book15', 'The Knitter’s Whys'], ['book12', 'The Secret Life of Yarn'], ['book10', 'The Knitted Home']],
     other: [['book15', 'The Knitter’s Whys'], ['book12', 'The Secret Life of Yarn'], ['book10', 'The Knitted Home'], ['book9', 'Your Knitting Journey']],
   },
 };
