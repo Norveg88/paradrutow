@@ -2,15 +2,16 @@
    Подключается перед videos.js / shorts.js. Данные: item.titles = { pl, en, …, it, … } — любые языки.
    Флаг берётся из /assets/img/flags/<код>.svg; если файла нет — вместо флага короткий код языка. */
 (function () {
-    const ORDER = ['pl', 'en', 'de', 'fr', 'es', 'pt'];
-    const NATIVE = { pl: 'Polski', en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', pt: 'Português' };
+    const ORDER = ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'];
+    const NATIVE = { pl: 'Polski', en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', pt: 'Português', it: 'Italiano' };
     const LABELS = {
         pl: { avail: 'Dostępne języki:', auto: 'Tłumaczenie automatyczne' },
         en: { avail: 'Available in:',    auto: 'Automatic translation' },
         de: { avail: 'Verfügbar auf:',   auto: 'Automatische Übersetzung' },
         fr: { avail: 'Disponible en :',  auto: 'Traduction automatique' },
         es: { avail: 'Disponible en:',   auto: 'Traducción automática' },
-        pt: { avail: 'Disponível em:',   auto: 'Tradução automática' }
+        pt: { avail: 'Disponível em:',   auto: 'Tradução automática' },
+        it: { avail: 'Disponibile in:',  auto: 'Traduzione automatica' }
     };
 
     const registry = []; // { item, titleEl, img, iframe, row }

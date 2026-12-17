@@ -1,15 +1,15 @@
 ﻿// ---------- Определение языка ----------
-const SUPPORTED_LANGS = ["pl", "en", "de", "fr", "es", "pt"];
+const SUPPORTED_LANGS = ["pl", "en", "de", "fr", "es", "pt", "it"];
 
 // Коды браузера -> коды сайта (остальные языки получают английский, см. detectLang)
 const LANG_ALIASES = {
-    pl: "pl", en: "en", de: "de", fr: "fr", es: "es", pt: "pt",
+    pl: "pl", en: "en", de: "de", fr: "fr", es: "es", pt: "pt", it: "it",
     cs: "pl", sk: "pl"  // чешский/словацкий ближе к польскому, чем к английскому
 };
 
 // Словари ES и PT пока неполные (переведены страницы видео и шортсов):
 // всё, чего в них нет, берётся из английского словаря, а не остаётся по-польски.
-const DICT_FALLBACK = { es: "en", pt: "en" };
+const DICT_FALLBACK = { es: "en", pt: "en", it: "en" };
 
 async function fetchDict(name) {
     const res = await fetch(`/assets/i18n/${name}.json?v=${I18N_VERSION}`);
@@ -108,7 +108,8 @@ const SUGGEST_TEXT = {
     de: "Diese Seite gibt es auch auf Deutsch",
     fr: "Cette page existe aussi en français",
     es: "Esta página también está disponible en español",
-    pt: "Esta página também está disponível em português"
+    pt: "Esta página também está disponível em português",
+    it: "Questa pagina è disponibile anche in italiano"
 };
 function showSuggestion(lang) {
     try { if (sessionStorage.getItem("pd-suggest-off")) return; } catch (e) {}
@@ -140,7 +141,7 @@ window.PD_LANG = defaultLang;
 
 // Версия словарей. Поднимать при добавлении/изменении ключей в assets/i18n/*.json,
 // иначе у вернувшихся посетителей браузер отдаст закэшированный старый файл.
-const I18N_VERSION = 46;
+const I18N_VERSION = 47;
 
 async function loadLang(lang) {
     try {

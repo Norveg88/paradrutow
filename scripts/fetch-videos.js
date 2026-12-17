@@ -54,7 +54,7 @@ function parseDuration(iso) {
 // YouTube отдаёт коды вида en-US, de-DE, pt-BR — приводим к базовому коду.
 // Порядок: сначала языки сайта, потом остальные по алфавиту (it, nl, …).
 // ─────────────────────────────────────────────────────
-const TITLE_LANGS = ['pl', 'en', 'de', 'fr', 'es', 'pt'];
+const TITLE_LANGS = ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'];
 
 function collectTitles(item) {
   const titles = {};
@@ -200,7 +200,7 @@ async function fetchChannelVideos() {
 
     // 11. Деплой
     if (CONFIG.AUTO_DEPLOY) deployToGitHub([videosPath, shortsPath, sitemapPath, channelPath, ...built]);
-    else console.log('AUTO_DEPLOY off. Run:\n  git add assets/data sitemap-video.xml sitemap.xml video.html shorts.html en de fr es pt\n  git commit -m "Update video data" && git push\n');
+    else console.log('AUTO_DEPLOY off. Run:\n  git add assets/data sitemap-video.xml sitemap.xml video.html shorts.html en de fr es pt it\n  git commit -m "Update video data" && git push\n');
 
   } catch (err) {
     console.error('\nError:', err.message);

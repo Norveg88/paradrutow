@@ -12,7 +12,8 @@
       "de": "Ein polnischer Shop mit riesiger Garnauswahl – von Drops, Scheepjes und Rowan bis Malabrigo, Noro und Sandnes Garn – sowie eigenen Ombré-Bobbeln von KOKONKI. Sie können nach Hersteller und Material suchen: Wolle, Alpaka, Baumwolle und Mischungen. Kostenloser Versand innerhalb Polens ab 189 PLN. Versand auch in die Länder der Europäischen Union.",
       "fr": "Une boutique polonaise au très large choix de fils — de Drops, Scheepjes et Rowan à Malabrigo, Noro et Sandnes Garn — avec ses propres pelotes ombré KOKONKI. On y cherche facilement par marque et par composition : laine, alpaga, coton et mélanges. Livraison gratuite en Pologne dès 189 PLN. Expédition également vers les pays de l’Union européenne.",
       "es": "Una tienda polaca con una enorme selección de lanas —de Drops, Scheepjes y Rowan a Malabrigo, Noro y Sandnes Garn— y sus propios ovillos ombré KOKONKI. Puedes buscar por marca y por composición: lana, alpaca, algodón y mezclas. Envío gratuito en Polonia a partir de 189 PLN. También envían a los países de la Unión Europea.",
-      "pt": "Uma loja polonesa com enorme variedade de fios — de Drops, Scheepjes e Rowan a Malabrigo, Noro e Sandnes Garn — e seus próprios novelos ombré KOKONKI. Dá para buscar por marca e por composição: lã, alpaca, algodão e misturas. Frete grátis na Polônia a partir de 189 PLN. Também enviam para os países da União Europeia."
+      "pt": "Uma loja polonesa com enorme variedade de fios — de Drops, Scheepjes e Rowan a Malabrigo, Noro e Sandnes Garn — e seus próprios novelos ombré KOKONKI. Dá para buscar por marca e por composição: lã, alpaca, algodão e misturas. Frete grátis na Polônia a partir de 189 PLN. Também enviam para os países da União Europeia.",
+      "it": "Un negozio polacco con un’enorme scelta di filati, da Drops, Scheepjes e Rowan a Malabrigo, Noro e Sandnes Garn, oltre ai gomitoli ombré KOKONKI di produzione propria. Puoi cercare per marca e per composizione: lana, alpaca, cotone e misti. Spedizione gratuita in Polonia per ordini da 189 PLN. Spediscono anche nei paesi dell’Unione Europea."
     },
     "discount": {
       "percent": 5,
@@ -24,7 +25,8 @@
         "de": "Auf das gesamte Sortiment, ausgenommen reduzierte Artikel. Rabatte sind nicht kombinierbar.",
         "fr": "Sur tout l’assortiment, hors produits en promotion. Remises non cumulables.",
         "es": "En todo el catálogo, salvo productos rebajados. Los descuentos no son acumulables.",
-        "pt": "Em todo o catálogo, exceto produtos em promoção. Descontos não cumulativos."
+        "pt": "Em todo o catálogo, exceto produtos em promoção. Descontos não cumulativos.",
+        "it": "Su tutto l’assortimento, esclusi i prodotti in saldo. Gli sconti non sono cumulabili."
       }
     }
   },
@@ -41,7 +43,8 @@
       "de": "Ein familiengeführter Strickladen seit 2010, betrieben von einem Team von Frauen, die Naturgarne lieben. Die Garne kommen direkt von Herstellern aus Italien, Deutschland, Frankreich, Portugal, Indien und Uruguay: Wolle, Merino, Alpaka, Kaschmir, Seide, Baumwolle und Leinen, dazu japanische SeeKnit-Nadeln. Versand innerhalb von 24 Std., kostenlose Lieferung in Polen ab 300 PLN. Versand auch in die Länder der Europäischen Union.",
       "fr": "Une boutique de tricot familiale depuis 2010, tenue par une équipe de passionnées de fils naturels. Les pelotes viennent directement de fabricants d’Italie, d’Allemagne, de France, du Portugal, d’Inde et d’Uruguay : laine, mérinos, alpaga, cachemire, soie, coton et lin, ainsi que les aiguilles japonaises SeeKnit. Expédition sous 24 h, livraison gratuite en Pologne dès 300 PLN. Expédition également vers les pays de l’Union européenne.",
       "es": "Una tienda de tejido familiar desde 2010, llevada por un equipo de mujeres apasionadas por las fibras naturales. Importan directamente de fabricantes de Italia, Alemania, Francia, Portugal, India y Uruguay: lana, merino, alpaca, cachemira, seda, algodón y lino, además de agujas japonesas SeeKnit. Envío en 24 h, entrega gratuita en Polonia a partir de 300 PLN. También envían a los países de la Unión Europea.",
-      "pt": "Uma loja de tricô familiar desde 2010, tocada por uma equipe de mulheres apaixonadas por fios naturais. Os novelos vêm direto de fabricantes da Itália, Alemanha, França, Portugal, Índia e Uruguai: lã, merino, alpaca, cashmere, seda, algodão e linho, além das agulhas japonesas SeeKnit. Envio em 24 h, frete grátis na Polônia a partir de 300 PLN. Também enviam para os países da União Europeia."
+      "pt": "Uma loja de tricô familiar desde 2010, tocada por uma equipe de mulheres apaixonadas por fios naturais. Os novelos vêm direto de fabricantes da Itália, Alemanha, França, Portugal, Índia e Uruguai: lã, merino, alpaca, cashmere, seda, algodão e linho, além das agulhas japonesas SeeKnit. Envio em 24 h, frete grátis na Polônia a partir de 300 PLN. Também enviam para os países da União Europeia.",
+      "it": "Un negozio di maglia a conduzione familiare dal 2010, gestito da un gruppo di donne appassionate di filati naturali. I gomitoli arrivano direttamente da produttori di Italia, Germania, Francia, Portogallo, India e Uruguay: lana, merino, alpaca, cashmere, seta, cotone e lino, oltre ai ferri giapponesi SeeKnit. Spedizione in 24 ore, consegna gratuita in Polonia da 300 PLN. Spediscono anche nei paesi dell’Unione Europea."
     },
     "discount": {
       "percent": 10,
@@ -52,7 +55,8 @@
         "de": "Auf das Garn Texture Wool (100 % Merino, 100 g/120 m) in allen Farben. Der Code ist unbefristet.",
         "fr": "Sur le fil Texture Wool (100 % mérinos, 100 g/120 m) dans tous les coloris. Code sans date d’expiration.",
         "es": "En la lana Texture Wool (100 % merino, 100 g/120 m) en todos los colores. El código no caduca.",
-        "pt": "No fio Texture Wool (100% merino, 100 g/120 m) em todas as cores. O código não expira."
+        "pt": "No fio Texture Wool (100% merino, 100 g/120 m) em todas as cores. O código não expira.",
+        "it": "Sul filato Texture Wool (100% merino, 100 g/120 m) in tutti i colori. Il codice non ha scadenza."
       }
     }
   }

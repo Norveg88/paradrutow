@@ -54,8 +54,8 @@ for (const f of html) {
 for (const f of files.filter(f => /\.(css|js)$/.test(f) && f.startsWith('assets/'))) {
   const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
   for (const m of s.matchAll(/["'(](\/assets\/[^"')?#\s]+)/g)) refs.add(m[1].slice(1));
-  for (const m of s.matchAll(/\/assets\/i18n\/\$\{[^}]+\}\.json/g)) ['pl', 'en', 'de', 'fr', 'es', 'pt'].forEach(l => refs.add(`assets/i18n/${l}.json`));
-  if (/flags\/\$\{/.test(s)) ['pl', 'en', 'de', 'fr', 'es', 'pt'].forEach(l => refs.add(`assets/img/flags/${l}.svg`));
+  for (const m of s.matchAll(/\/assets\/i18n\/\$\{[^}]+\}\.json/g)) ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'].forEach(l => refs.add(`assets/i18n/${l}.json`));
+  if (/flags\/\$\{/.test(s)) ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'].forEach(l => refs.add(`assets/img/flags/${l}.svg`));
   if (/VIDEOS_JSON_URL|videos\.json/.test(s)) refs.add('assets/data/videos.json');
   if (/shorts\.json/.test(s)) refs.add('assets/data/shorts.json');
   if (/channel\.json/.test(s)) refs.add('assets/data/channel.json');

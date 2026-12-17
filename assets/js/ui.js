@@ -143,7 +143,8 @@ function showFormMessage(form, type) {
             de: "✓ Nachricht gesendet! Wir antworten bald.",
             fr: "✓ Message envoyé ! Nous répondrons bientôt.",
             es: "✓ ¡Mensaje enviado! Te responderemos pronto.",
-            pt: "✓ Mensagem enviada! Responderemos em breve."
+            pt: "✓ Mensagem enviada! Responderemos em breve.",
+            it: "✓ Messaggio inviato! Ti risponderemo presto."
         },
         error: {
             pl: "✗ Błąd wysyłania. Spróbuj ponownie.",
@@ -151,7 +152,8 @@ function showFormMessage(form, type) {
             de: "✗ Sendefehler. Bitte erneut versuchen.",
             fr: "✗ Erreur d'envoi. Veuillez réessayer.",
             es: "✗ Error al enviar. Inténtalo de nuevo.",
-            pt: "✗ Erro no envio. Tente novamente."
+            pt: "✗ Erro no envio. Tente novamente.",
+            it: "✗ Errore di invio. Riprova."
         }
     };
 

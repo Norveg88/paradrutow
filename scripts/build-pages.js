@@ -17,31 +17,31 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://paradrutow.com';
-const ALL_LANGS = ['pl', 'en', 'de', 'fr', 'es', 'pt'];   // кнопки переключателя
+const ALL_LANGS = ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'];   // кнопки переключателя
 const DEFAULT_LANG = 'pl';                                // корень сайта, x-default
 
 const PAGES = {
-  'video.html':  { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt'], data: 'videos.json', kind: 'video', metaKey: 'meta_desc_video', titleKey: 'title_video' },
-  'shorts.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt'], data: 'shorts.json', kind: 'short', metaKey: 'meta_desc_shorts', titleKey: 'title_shorts' },
+  'video.html':  { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'], data: 'videos.json', kind: 'video', metaKey: 'meta_desc_video', titleKey: 'title_video' },
+  'shorts.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'], data: 'shorts.json', kind: 'short', metaKey: 'meta_desc_shorts', titleKey: 'title_shorts' },
   // Włóczka: sklepy i rabaty z assets/data/yarn-shops.json (opisy per język, brak → en → pl)
-  'yarn.html':   { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt'], metaKey: 'meta_desc_yarn', titleKey: 'title_yarn', shops: true },
+  'yarn.html':   { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'], metaKey: 'meta_desc_yarn', titleKey: 'title_yarn', shops: true },
   // ldKeys — строки JSON-LD, которые переводятся: в польском исходнике стоит значение из pl.json
-  'apps.html':   { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt'], metaKey: 'meta_desc_apps', titleKey: 'title_apps',
+  'apps.html':   { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'], metaKey: 'meta_desc_apps', titleKey: 'title_apps',
                    ldKeys: ['ld_apps_name', 'ld_wzorai_desc', 'ld_wzorai_offer', 'ld_shift_desc'] },
   // tagSubject — в теме письма с формы виден язык страницы: «Wiadomość z paradrutow.com [DE]»
-  'contact.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt'], metaKey: 'meta_desc_contact', titleKey: 'title_contact', tagSubject: true },
+  'contact.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'], metaKey: 'meta_desc_contact', titleKey: 'title_contact', tagSubject: true },
   // Описания узоров переведены, сами PDF — на польском: это сказано на каждой карточке (pat_note_*)
-  'patterns.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt'], metaKey: 'meta_desc_patterns', titleKey: 'title_patterns',
+  'patterns.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'], metaKey: 'meta_desc_patterns', titleKey: 'title_patterns',
                      ldKeys: ['ld_pat_list', 'ld_pat6', 'ld_pat5', 'ld_pat4', 'ld_pat3', 'ld_pat2', 'ld_pat1'] },
   // content — длинный текст не в словарях, а в scripts/i18n-content/privacy.<lang>.html
   // (польский тоже: правим файл .pl.html, сборка вставляет его в privacy.html)
-  'privacy.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt'], metaKey: 'meta_desc_privacy', titleKey: 'title_privacy', content: 'privacy' },
+  'privacy.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'], metaKey: 'meta_desc_privacy', titleKey: 'title_privacy', content: 'privacy' },
   // Книги: описания на языке страницы — в scripts/i18n-content/books.<lang>.html; названия книг не переводятся,
   // у каждой книги метка языка издания. На не-польских страницах первыми идут английские издания.
-  'books.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt'], metaKey: 'meta_desc_books', titleKey: 'title_books', content: 'books' },
+  'books.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'], metaKey: 'meta_desc_books', titleKey: 'title_books', content: 'books' },
   // home — главная: адреса / и /en/; последние ролики, «С чего начать», полка книг и цифры канала
   // вставляются при сборке (renderHome), поэтому главная обновляется вместе с загрузкой видео
-  'index.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt'], metaKey: 'meta_desc_home', titleKey: 'title_home', home: true,
+  'index.html': { langs: ['pl', 'en', 'de', 'fr', 'es', 'pt', 'it'], metaKey: 'meta_desc_home', titleKey: 'title_home', home: true,
                   ldKeys: ['ld_home_desc'] },
 };
 
@@ -62,7 +62,7 @@ const HOME = {
     other: [['book15', 'The Knitter’s Whys'], ['book12', 'The Secret Life of Yarn'], ['book10', 'The Knitted Home'], ['book9', 'Your Knitting Journey']],
   },
 };
-const OG_LOCALE = { pl: 'pl_PL', en: 'en_US', de: 'de_DE', fr: 'fr_FR', es: 'es_ES', pt: 'pt_BR' };
+const OG_LOCALE = { pl: 'pl_PL', en: 'en_US', de: 'de_DE', fr: 'fr_FR', es: 'es_ES', pt: 'pt_BR', it: 'it_IT' };
 
 // index.html открывается как / и /en/ (без имени файла)
 const pagePath = file => file === 'index.html' ? '' : file;
@@ -71,7 +71,7 @@ const fullUrl  = (file, lang) => SITE + pageUrl(file, lang);
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const readJson = p => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
 const dictFile = lang => readJson(path.join(ROOT, 'assets/i18n', `${lang}.json`));
-// Чего нет в словаре языка — берём из английского (как lang.js для ES/PT), но не из польского
+// Чего нет в словаре языка — берём из английского (как lang.js для ES/PT/IT), но не из польского
 const dict = lang => lang === 'en' ? dictFile('en') : { ...dictFile('en'), ...dictFile(lang) };
 
 // Usuwa „połówki” emoji (niesparowane surogaty UTF-16): YouTube API czasem obcina opis w środku emoji,
@@ -160,7 +160,7 @@ function renderCards(items, kind, lang) {
 
 // ---------- переключатель языков: ссылки на существующие версии, кнопки для остальных ----------
 // Flagi w przełączniku: pliki assets/img/flags/<lang>.svg, nazwa języka w title/aria-label
-const LANG_NAMES = { pl: 'Polski', en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', pt: 'Português' };
+const LANG_NAMES = { pl: 'Polski', en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', pt: 'Português', it: 'Italiano' };
 const flagImg = l => `<img src="/assets/img/flags/${l}.svg" alt="${LANG_NAMES[l]}" width="27" height="18">`;
 function renderSwitcher(file, langs) {
   const items = ALL_LANGS.map(l => langs.includes(l)

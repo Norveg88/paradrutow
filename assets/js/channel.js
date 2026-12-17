@@ -3,7 +3,7 @@
    Пока файла нет — блок остаётся скрытым, страница работает как раньше. */
 (function () {
     const URL = '/assets/data/channel.json';
-    const LOCALE = { pl: 'pl-PL', en: 'en-GB', ru: 'ru-RU', ua: 'uk-UA', de: 'de-DE', fr: 'fr-FR' };
+    const LOCALE = { pl: 'pl-PL', en: 'en-GB', ru: 'ru-RU', ua: 'uk-UA', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', pt: 'pt-BR', it: 'it-IT' };
     let data = null;
 
     function locale() {
