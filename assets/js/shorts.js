@@ -80,6 +80,11 @@ function createShortCard(short, index) {
                      '<div class="sc-body"><h2 class="sc-title"></h2></div>';
     const img = card.querySelector('img');
     img.src = short.thumbnail;
+    if (short.landscape) {   // горизонтальный шортс — целиком на размытом фоне (см. videos-shorts.css)
+        const pv = card.querySelector('.sc-preview');
+        pv.classList.add('sc-wide');
+        pv.style.setProperty('--thumb', `url("${short.thumbnail}")`);
+    }
     img.alt = short.title;
     if (short.duration) {
         const badge = document.createElement('div');

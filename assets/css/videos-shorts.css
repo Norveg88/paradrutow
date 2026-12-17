@@ -144,6 +144,9 @@
     transition:transform 0.4s ease;
 }
 .short-card:hover .sc-preview img { transform:scale(1.04); }
+/* горизонтальный шортс (landscape в shorts.json): кадр целиком на размытом фоне из того же превью */
+.sc-wide::before { content:""; position:absolute; inset:-24px; background:var(--thumb) center/cover no-repeat; filter:blur(22px) brightness(0.55); }
+.sc-wide img { position:relative; object-fit:contain !important; }
 .sc-play {
     position:absolute; top:50%; left:50%;
     transform:translate(-50%,-50%);

@@ -145,6 +145,22 @@ function renderShops(lang) {
   return `${open}\n        <div class="shop-list">\n${cards}\n        </div>${disc}\n        ${close}`;
 }
 
+// ---------- превью роликов ----------
+// В данных лежит самое крупное превью ролика (fetch-videos.js): maxresdefault 1280×720,
+// sddefault 640×480 или hqdefault 480×360. Видео: srcset — браузер берёт размер по ширине карточки
+// и плотности экрана (раньше всем отдавалось 480×360 с чёрными полосами — на телефонах и ретине мыло).
+// Шортс: карточка 9:16 вырезает из кадра 16:9 узкую середину, поэтому нужен самый крупный кадр;
+// горизонтальный шортс (landscape) показывается целиком на размытом фоне, а не обрезается.
+const THUMB_SIZES = [['mqdefault', 320], ['hqdefault', 480], ['sddefault', 640], ['maxresdefault', 1280]];
+function thumbAttrs(it, kind) {
+  const m = String(it.thumbnail || '').match(/^(https:\/\/i\.ytimg\.com\/vi\/[^/]+\/)(maxresdefault|sddefault|hqdefault)\.jpg$/);
+  if (!m || kind === 'short') return `src="${esc(it.thumbnail)}"`;
+  const max = THUMB_SIZES.find(([n]) => n === m[2])[1];
+  const set = THUMB_SIZES.filter(([, w]) => w <= max).map(([n, w]) => `${m[1]}${n}.jpg ${w}w`).join(', ');
+  return `src="${esc(it.thumbnail)}" srcset="${set}" sizes="(max-width: 640px) 100vw, 420px"`;
+}
+const wideAttr = (it, kind) => kind === 'short' && it.landscape ? ` sc-wide" style="--thumb:url('${esc(it.thumbnail)}')` : '';
+
 // ---------- карточки (та же разметка, что создают videos.js / shorts.js) ----------
 function renderCards(items, kind, lang) {
   const p = kind === 'video' ? 'vc' : 'sc';
@@ -152,8 +168,8 @@ function renderCards(items, kind, lang) {
   return items.map(it => {
     const t = esc(titleOf(it, lang));
     const dur = kind === 'short' && it.duration ? `<div class="sc-duration">${fmtDuration(it.duration)}</div>` : '';
-    return `<div class="${cls}" data-id="${esc(it.id)}"><div class="${p}-media"><div class="${p}-preview">` +
-      `<img src="${esc(it.thumbnail)}" alt="${t}" loading="lazy"><div class="${p}-play">&#9658;</div>${dur}</div></div>` +
+    return `<div class="${cls}" data-id="${esc(it.id)}"><div class="${p}-media"><div class="${p}-preview${wideAttr(it, kind)}">` +
+      `<img ${thumbAttrs(it, kind)} alt="${t}" loading="lazy"><div class="${p}-play">&#9658;</div>${dur}</div></div>` +
       `<div class="${p}-body"><h2 class="${p}-title">${t}</h2></div></div>`;
   }).join('\n');
 }
@@ -252,7 +268,7 @@ function renderHome(html, lang) {
 
   block('shorts', ind => `${ind}<div class="shorts-strip">\n` + shorts.slice(0, HOME.shorts).map(s => {
     const t = esc(titleOf(s, lang));
-    return `${ind}    <a class="short-thumb" href="${linkTo('shorts.html')}"><img src="${esc(s.thumbnail)}" alt="${t}" loading="lazy" decoding="async"><span>${t}</span></a>`;
+    return `${ind}    <a class="short-thumb${s.landscape ? ' sc-wide' : ''}" href="${linkTo('shorts.html')}"${s.landscape ? ` style="--thumb:url('${esc(s.thumbnail)}')"` : ''}><img src="${esc(s.thumbnail)}" alt="${t}" loading="lazy" decoding="async"><span>${t}</span></a>`;
   }).join('\n') + `\n${ind}</div>`);
 
   const books = HOME.books[lang] || HOME.books.other;

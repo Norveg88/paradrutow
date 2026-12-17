@@ -152,6 +152,7 @@ async function fetchChannelVideos() {
     }
 
     console.log(`Result: ${regularVideos.length} videos (>60s) + ${shorts.length} shorts (≤60s)\n`);
+    await markLandscapeShorts(shorts);
 
     // 6. Пути к файлам
     const outputDir = path.join(CONFIG.REPO_DIR, 'assets', 'data');
@@ -347,6 +348,21 @@ async function fetchChannelInfo(channelId) {
   };
 }
 
+function bestThumb(t = {}) {
+  return (t.maxres || t.standard || t.high || t.medium || t.default || {}).url;
+}
+
+// Шортс, снятый горизонтально: у вертикальных роликов YouTube есть кадр oar2.jpg (original aspect ratio),
+// у горизонтальных его нет. Превью такого шортса на сайте не обрезается до узкой полоски, а показывается целиком.
+async function markLandscapeShorts(shorts) {
+  await Promise.all(shorts.map(async s => {
+    try {
+      const r = await fetch(`https://i.ytimg.com/vi/${s.id}/oar2.jpg`, { method: 'HEAD' });
+      if (r.status === 404) s.landscape = true; else delete s.landscape;
+    } catch (e) { /* сеть — оставляем как было */ }
+  }));
+}
+
 async function fetchPlaylistVideos(playlistId, pageToken = null, all = [], max = Infinity) {
   const url  = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&playlistId=${playlistId}&maxResults=50&key=${CONFIG.API_KEY}${pageToken ? `&pageToken=${pageToken}` : ''}`;
   const res  = await fetch(url);
@@ -358,7 +374,9 @@ async function fetchPlaylistVideos(playlistId, pageToken = null, all = [], max =
     id:          item.contentDetails.videoId,
     title:       item.snippet.title,
     description: cleanText(item.snippet.description),
-    thumbnail:   item.snippet.thumbnails.high?.url || item.snippet.thumbnails.medium?.url,
+    // Самое крупное превью, какое есть у ролика: maxres 1280×720 → standard 640×480 → high 480×360.
+    // На сайте карточка берёт из srcset размер по экрану (scripts/build-pages.js, thumbAttrs)
+    thumbnail:   bestThumb(item.snippet.thumbnails),
     publishedAt: item.snippet.publishedAt,
     url:         `https://www.youtube.com/watch?v=${item.contentDetails.videoId}`
   })));
