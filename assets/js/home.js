@@ -62,6 +62,48 @@
         });
     }
 
+    // ---------- Калькулятор петель ----------
+    function initCalc() {
+        const root = document.getElementById('calc');
+        if (!root) return;
+        const el = id => document.getElementById('calc-' + id);
+        const lang = document.documentElement.lang || 'pl';
+        const fmt = n => n.toLocaleString(lang, { maximumFractionDigits: 1 });
+        const num = i => /^\s*\d+([.,]\d+)?\s*$/.test(i.value) ? parseFloat(i.value.replace(',', '.')) : NaN;
+        let unit = 'cm';
+        const read = (id, ok) => {
+            const v = num(el(id)), good = ok(v);
+            el(id).setAttribute('aria-invalid', String(!good));
+            return good ? v : NaN;
+        };
+        function calc() {
+            const pos = v => v > 0, base = unit === 'cm' ? 10 : 4;
+            const sts = read('sts', pos), rows = read('rows', pos), w = read('w', pos), h = read('h', pos);
+            const rep = read('rep', v => Number.isInteger(v) && v > 0), edge = read('edge', v => Number.isInteger(v) && v >= 0);
+            const total = Math.max(1, Math.round((w * sts / base - edge) / rep)) * rep + edge;
+            const r = Math.max(1, Math.round(h * rows / base)), real = total * base / sts;
+            el('r-sts').textContent = isFinite(total) ? fmt(total) : '—';
+            el('r-rows').textContent = isFinite(r) ? fmt(r) : '—';
+            el('r-w').textContent = isFinite(real) ? fmt(real) + ' ' + unit : '—';
+        }
+        root.addEventListener('input', e => { if (e.target.name !== 'calc-unit') calc(); });
+        root.addEventListener('change', e => {
+            if (e.target.name !== 'calc-unit' || e.target.value === unit) return;
+            unit = e.target.value;
+            const k = unit === 'in' ? 1 / 2.54 : 2.54;
+            ['w', 'h'].forEach(id => {
+                const v = num(el(id));
+                if (v > 0) el(id).value = (Math.round(v * k * 10) / 10).toLocaleString(lang, { useGrouping: false });
+            });
+            root.querySelectorAll('.calc-u').forEach(s => { s.textContent = '(' + s.dataset[unit] + ')'; });
+            calc();
+        });
+        // браузер мог восстановить прежний выбор после возврата на страницу
+        const on = root.querySelector('input[name="calc-unit"]:checked');
+        if (on && on.value !== unit) { unit = on.value; root.querySelectorAll('.calc-u').forEach(s => { s.textContent = '(' + s.dataset[unit] + ')'; }); }
+        calc();
+    }
+
     // ---------- Появление при прокрутке ----------
     function initReveal() {
         const els = [...document.querySelectorAll('.reveal')];
@@ -79,7 +121,7 @@
         });
     }
 
-    function start() { initTabs(); initVideos(); initReveal(); }
+    function start() { initTabs(); initVideos(); initCalc(); initReveal(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
 })();

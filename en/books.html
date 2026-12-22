@@ -1512,12 +1512,13 @@
 }
 </script>
     <link rel="stylesheet" href="/assets/css/style.css?v=18">
-    <script defer src="/assets/js/lang.js?v=48"></script>
+    <script defer src="/assets/js/lang.js?v=49"></script>
     <!-- Страховка: если ui.js не запустит появление карточек за 2,5 с, показать их сразу -->
     <script>setTimeout(function(){if(!window.uiReady)document.documentElement.classList.add('no-fx');},2500);</script>
     <noscript><style>.card.glass-card,.app-hero,.feature-image-wrapper,.yt-card,.section-tile,.why-card,.song-card{opacity:1!important;transform:none!important}</style></noscript>
     <script defer src="/assets/js/ui.js?v=9"></script>
     <script defer src="/assets/js/newsletter.js?v=5"></script>
+    <script defer src="/assets/js/books.js?v=1"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
         .book-card {
@@ -1655,6 +1656,34 @@
         .book-muted { color: #999 !important; font-size: 0.92rem !important; }
         .book-outro { color: #999 !important; font-size: 0.88rem !important; }
         .book-motto { color: #666 !important; font-size: 0.82rem !important; margin-top: 0.9rem !important; font-style: italic; }
+        /* Фильтр книг и «Подробнее» */
+        .books-filter { display: grid; gap: 0.7rem; margin: 0 0 1.8rem; }
+        .bf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+        .bf-label { color: #999; font-size: 0.92rem; min-width: 4.6rem; }
+        .bf-chip {
+            display: inline-flex; align-items: center; gap: 0.4rem; min-height: 38px; padding: 0.3rem 0.95rem; cursor: pointer;
+            font-family: var(--font-header); font-weight: 600; font-size: 1rem; color: #d8cdb8;
+            background: rgba(40,40,40,0.5); border: 1px solid rgba(197,160,89,0.35); border-radius: 999px; transition: border-color 0.2s, background 0.2s;
+        }
+        .bf-chip:hover:not(:disabled) { border-color: var(--accent-gold); }
+        .bf-chip[aria-pressed="true"] { color: #1a1408; background: var(--accent-gold); border-color: var(--accent-gold); }
+        .bf-chip:disabled { opacity: 0.35; cursor: default; }
+        .bf-chip:focus-visible, .book-more summary:focus-visible { outline: 2px solid #e8c88a; outline-offset: 3px; }
+        .bf-chip img { border-radius: 2px; }
+        .book-card[hidden] { display: none; }
+        .book-more { margin: 0.2rem 0 0.4rem; }
+        .book-more summary {
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0; cursor: pointer; list-style: none;
+            font-family: var(--font-header); font-weight: 600; font-size: 1.05rem; color: var(--accent-copper);
+        }
+        .book-more summary::-webkit-details-marker { display: none; }
+        .book-more summary::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+        .book-more[open] summary::after { transform: translateY(2px) rotate(225deg); }
+        .book-more summary:hover { color: var(--accent-gold); }
+        .book-calc { margin: 0.9rem 0 0 !important; }
+        .book-calc a { color: var(--accent-copper); }
+        .book-calc a:hover { color: var(--accent-gold); }
+        @media (max-width: 600px) { .bf-label { width: 100%; } }
         .book-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
         .books-note {
             display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
@@ -1688,6 +1717,7 @@
         .faq-item p { color: #bbb; font-size: 0.9rem; margin: 0.8rem 0 0; line-height: 1.7; }
         .faq-item strong { color: var(--accent-copper); }
     </style>
+    <noscript><style>.books-filter{display:none}</style></noscript>
     <!-- Cloudflare Web Analytics: статистика без cookies, согласие посетителя не требуется -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "30a74961d05a4cc08f8af955cc01c3b3"}'></script>
 </head>
@@ -1737,7 +1767,12 @@
 
         <p class="books-note"><span class="books-flags"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> <img src="/assets/img/flags/en.svg" alt="EN" width="20" height="14"> <img src="/assets/img/flags/de.svg" alt="DE" width="20" height="14"></span><span>Our books are published in Polish and in English, and some also in German. Every card shows the book’s language, and titles stay in the original.</span></p>
 
-        <div class="book-card card glass-card" id="book-knitted-home-texture">
+        <div class="books-filter" id="books-filter">
+            <div class="bf-row" role="group" aria-label="Language" data-f="lang"><span class="bf-label">Language</span><button type="button" class="bf-chip" data-v="" aria-pressed="true">All</button><button type="button" class="bf-chip" data-v="pl" aria-pressed="false"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> Polski</button><button type="button" class="bf-chip" data-v="en" aria-pressed="false"><img src="/assets/img/flags/en.svg" alt="EN" width="20" height="14"> English</button><button type="button" class="bf-chip" data-v="de" aria-pressed="false"><img src="/assets/img/flags/de.svg" alt="DE" width="20" height="14"> Deutsch</button></div>
+            <div class="bf-row" role="group" aria-label="Topic" data-f="topic"><span class="bf-label">Topic</span><button type="button" class="bf-chip" data-v="" aria-pressed="true">All</button><button type="button" class="bf-chip" data-v="learn" aria-pressed="false">Learning &amp; techniques</button><button type="button" class="bf-chip" data-v="projects" aria-pressed="false">Sweaters &amp; projects</button><button type="button" class="bf-chip" data-v="home" aria-pressed="false">Home</button><button type="button" class="bf-chip" data-v="yarn" aria-pressed="false">Yarn</button><button type="button" class="bf-chip" data-v="story" aria-pressed="false">Novel &amp; planner</button></div>
+        </div>
+
+        <div class="book-card card glass-card" id="book-knitted-home-texture" data-lang="en" data-topic="home">
             <img src="/assets/img/covers/book18.webp" alt="The Knitted Home: Texture — Things You Want to Touch" class="book-cover" width="420" height="630" fetchpriority="high">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/en.svg" alt="EN" width="20" height="14"> In English</p>
@@ -1746,6 +1781,7 @@
                 <a class="book-twin" href="#book-dom-na-drutach-faktura"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> Polish edition: Dom na drutach. Faktura →</a>
                 <p class="book-lead">A cable that casts a shadow. Brioche with two faces. Mosaic where every row uses just one color.</p>
                 <p>Smooth knitting is pretty. Textured knitting makes your hand reach for it. This book teaches nine techniques that give your knitting relief, light and depth, and shows how to turn each of them into things that will really live in your home.</p>
+                <details class="book-more"><summary>More about the book</summary>
                 <p class="book-muted">This is the second volume of <a href="#book-knitted-home"><em>The Knitted Home</em></a>. This time it isn’t about construction but texture. Every chapter opens with a step-by-step lesson and a simple starter project, and closes with a list of the most common mistakes. There are no fixed stitch counts: you get a formula to fit your own yarn and your own furniture, with a worked example beside it.</p>
                 <p class="book-muted"><strong>Nine techniques:</strong></p>
                 <ul class="book-checklist">
@@ -1770,6 +1806,7 @@
                     <li>A “Make and Sell 2.0” chapter, with permission to sell what you make from the patterns</li>
                 </ul>
                 <p class="book-outro">For knitters who can already knit and purl and want their work to have character. No QR codes and no links that stop working: everything you need is on the page.</p>
+                </details>
                 <div class="book-meta">
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/></svg>Amazon</span>
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>PDF</span>
@@ -1782,11 +1819,12 @@
                     <a href="https://www.amazon.com/dp/B0HX4S8VH3" target="_blank" rel="noopener" class="btn-youtube">Buy on Amazon →</a>
                     <a href="https://payhip.com/b/oNDGa" target="_blank" rel="noopener" class="btn-youtube">Buy PDF →</a>
                 </div>
+                <p class="book-calc"><a href="/en/#calc">Work out your stitches in the calculator →</a></p>
                 <p class="book-motto">Measure. Calculate. Begin.</p>
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-dom-na-drutach-faktura">
+        <div class="book-card card glass-card" id="book-dom-na-drutach-faktura" data-lang="pl" data-topic="home">
             <img src="/assets/img/covers/book17.webp" alt="Dom na drutach. Faktura — Rzeczy, których chce się dotykać" class="book-cover" width="420" height="630" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
@@ -1805,10 +1843,11 @@
                     <a href="https://www.amazon.com/dp/B0HX2ZCX6Q" target="_blank" rel="noopener" class="btn-youtube">Buy on Amazon →</a>
                     <a href="https://payhip.com/b/ezHJl" target="_blank" rel="noopener" class="btn-youtube">Buy PDF →</a>
                 </div>
+                <p class="book-calc"><a href="/en/#calc">Work out your stitches in the calculator →</a></p>
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-knitters-whys">
+        <div class="book-card card glass-card" id="book-knitters-whys" data-lang="en" data-topic="learn">
             <img src="/assets/img/covers/book15.webp" alt="The Knitter’s Whys — Everything Patterns Don’t Tell You" class="book-cover" width="420" height="630" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/en.svg" alt="EN" width="20" height="14"> In English</p>
@@ -1817,6 +1856,7 @@
                 <a class="book-twin" href="#book-dziewiarskie-dlaczego"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> Polish edition: Dziewiarskie „dlaczego” →</a>
                 <p class="book-lead">A pattern tells you what to do. This book tells you why.</p>
                 <p>Why does a scarf curl? Why did the sweater come out too big when the swatch matched? Why are purl stitches looser, and why does a jog appear where two colors meet? I gathered the 120 questions I hear most often on the Para drutów channel, in comments and at knit-alongs — and answered each one so that it sticks.</p>
+                <details class="book-more"><summary>More about the book</summary>
                 <p class="book-muted"><strong>With every question:</strong></p>
                 <ul class="book-checklist">
                     <li><strong>Answer</strong> — a step-by-step explanation</li>
@@ -1835,6 +1875,7 @@
                     <li>A glossary and a subject index</li>
                 </ul>
                 <p class="book-outro"><strong>Who it’s for:</strong> beginners who want to understand rather than memorize. Intermediate knitters who want to know where problems come from. Experienced knitters who love curious facts, and designers who want to write clearer patterns.</p>
+                </details>
                 <div class="book-meta">
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/></svg>Amazon</span>
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>PDF</span>
@@ -1850,7 +1891,7 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-dziewiarskie-dlaczego">
+        <div class="book-card card glass-card" id="book-dziewiarskie-dlaczego" data-lang="pl" data-topic="learn">
             <img src="/assets/img/covers/book14.webp" alt="Dziewiarskie „dlaczego” — Wszystko, czego nie piszą we wzorach" class="book-cover" width="420" height="630" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
@@ -1870,7 +1911,7 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-das-strick-warum">
+        <div class="book-card card glass-card" id="book-das-strick-warum" data-lang="de" data-topic="learn">
             <img src="/assets/img/covers/book16.webp" alt="Das Strick-Warum — Alles, was in keiner Anleitung steht" class="book-cover" width="420" height="630" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/de.svg" alt="DE" width="20" height="14"> In German</p>
@@ -1890,7 +1931,7 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-secret-life-of-yarn">
+        <div class="book-card card glass-card" id="book-secret-life-of-yarn" data-lang="en" data-topic="yarn">
             <img src="/assets/img/covers/book12.webp" alt="The Secret Life of Yarn — From Sheep to Sweater" class="book-cover" width="420" height="619" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/en.svg" alt="EN" width="20" height="14"> In English</p>
@@ -1899,6 +1940,7 @@
                 <a class="book-twin" href="#book-sekretne-zycie-wloczki"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> Polish edition: Sekretne życie włóczki →</a>
                 <p class="book-lead">Your sweater grew a size in its first wash. The hat that felt kitten-soft in the store itches. Your socks wore through in a month.</p>
                 <p>In most of these stories, nobody made a mistake in the stitches. The needles were fine, the pattern was fine, the hands were fine. Something else let us down: we didn’t know what we were really holding.</p>
+                <details class="book-more"><summary>More about the book</summary>
                 <p class="book-muted">This is a book about the material we knit with — the journey of yarn from the sheep, the field and the cocoon all the way to the sweater you wear for years. Your guide is Skein: the voice of every skein in the world, telling you what happens to it — shearing, dyeing, the store shelf, the needles, the bath and the first wash. Alongside it: solid, checked facts, clearly kept apart from experience.</p>
                 <ul class="book-checklist">
                     <li>Four parts: Look, Choose, Make, Wear — from raw fiber, through shopping and knitting, to washing, storing and mending</li>
@@ -1913,6 +1955,7 @@
                     <li>Every measurement in US units, with metric alongside</li>
                 </ul>
                 <p class="book-outro">This isn’t an encyclopedia or another pattern collection. It’s the book after which a skein stops being just a color and a price, and buying yarn stops being a lottery. For knitters who are just starting out, and for those who have knit for years and are still surprised by what a wash does to their knitting.</p>
+                </details>
                 <div class="book-meta">
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/></svg>Amazon</span>
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>PDF</span>
@@ -1929,7 +1972,7 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-sekretne-zycie-wloczki">
+        <div class="book-card card glass-card" id="book-sekretne-zycie-wloczki" data-lang="pl" data-topic="yarn">
             <img src="/assets/img/covers/book13.webp" alt="Sekretne życie włóczki — Od owcy do swetra" class="book-cover" width="420" height="616" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
@@ -1949,7 +1992,7 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-knitted-home">
+        <div class="book-card card glass-card" id="book-knitted-home" data-lang="en" data-topic="home">
             <img src="/assets/img/covers/book10.webp" alt="The Knitted Home — Modern Knitting for Your Interior" class="book-cover" width="420" height="631" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/en.svg" alt="EN" width="20" height="14"> In English</p>
@@ -1958,6 +2001,7 @@
                 <a class="book-twin" href="#book-dom-na-drutach"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> Polish edition: Dom na drutach →</a>
                 <p class="book-lead">A handsome basket in a photograph and a basket that actually stands on a shelf are two different things.</p>
                 <p>Knitting is a mesh of loops that slide against one another — wonderful in a sweater, hopeless in a container. A basket is not supposed to stretch. A basket is supposed to stand. This book is about what photographs never show.</p>
+                <details class="book-more"><summary>More about the book</summary>
                 <p class="book-muted">No patterns to fit, no body measurements. Things for the home have to fit objects you already own — your cushion pad, your shelf, the gap between bath and basin. So there are no fixed stitch counts: every project gives a formula you convert to your own yarn, needles and hands, followed by a worked example.</p>
                 <ul class="book-checklist">
                     <li>32 projects across six areas — living room, kitchen, bedroom, bathroom, hallway and seasonal</li>
@@ -1969,6 +2013,7 @@
                     <li>An honest time count on every project — from a 90-minute dishcloth to a fortnight’s blanket</li>
                 </ul>
                 <p class="book-outro">Understand the six constructions once, and you will also make things that are not in this book. Every measurement in <strong>both systems</strong> — 6–8 mm (US 10–11), 40 × 40 cm (16 × 16 in), 400 g (14 oz).</p>
+                </details>
                 <div class="book-meta">
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/></svg>Amazon</span>
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>PDF · 106 pages</span>
@@ -1980,11 +2025,12 @@
                     <a href="https://www.amazon.com/dp/B0HD97K16Z" target="_blank" rel="noopener" class="btn-youtube">Buy on Amazon →</a>
                     <a href="https://payhip.com/b/fArmo" target="_blank" rel="noopener" class="btn-youtube">Buy PDF →</a>
                 </div>
+                <p class="book-calc"><a href="/en/#calc">Work out your stitches in the calculator →</a></p>
                 <p class="book-motto">Measure. Calculate. Begin.</p>
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-dom-na-drutach">
+        <div class="book-card card glass-card" id="book-dom-na-drutach" data-lang="pl" data-topic="home">
             <img src="/assets/img/covers/book11.webp" alt="Dom na drutach — Nowoczesne dzierganie do wnętrz" class="book-cover" width="420" height="630" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
@@ -2001,10 +2047,11 @@
                     <a href="https://www.amazon.com/dp/B0HD9K19GK" target="_blank" rel="noopener" class="btn-youtube">Buy on Amazon →</a>
                     <a href="https://payhip.com/b/RGCAB" target="_blank" rel="noopener" class="btn-youtube">Buy PDF →</a>
                 </div>
+                <p class="book-calc"><a href="/en/#calc">Work out your stitches in the calculator →</a></p>
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-your-knitting-journey">
+        <div class="book-card card glass-card" id="book-your-knitting-journey" data-lang="en" data-topic="learn">
             <img src="/assets/img/covers/book9.webp" alt="Your Knitting Journey — The Complete Beginner’s Guide to Knitting" class="book-cover" width="420" height="630" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/en.svg" alt="EN" width="20" height="14"> In English</p>
@@ -2012,6 +2059,7 @@
                 <p class="book-sub">The Complete Beginner’s Guide to Knitting</p>
                 <p class="book-lead">Every knitter you admire once sat exactly where you are now — holding two needles that felt like chopsticks, wondering how anyone turns a ball of yarn into something beautiful.</p>
                 <p>Knitting looks complicated from the outside. It isn’t. Every knitted item in the world — from a simple dishcloth to an intricate sweater — is built from just two stitches: <strong>knit</strong> and <strong>purl</strong>. Learn those two, and everything else is a variation. This book assumes you know nothing. Not a single stitch.</p>
+                <details class="book-more"><summary>More about the book</summary>
                 <p class="book-muted">Most people don’t abandon knitting because it’s hard — they give up because they bought the wrong yarn or chose a project far beyond a first attempt. That’s why this book begins <em>before</em> the first row.</p>
                 <ul class="book-checklist">
                     <li>Getting started: exactly which needles, which yarn, which few tools — and what not to buy yet</li>
@@ -2023,6 +2071,7 @@
                     <li>Reference: glossary, abbreviations, needle conversions, yarn weight chart, notes pages</li>
                 </ul>
                 <p class="book-outro">Every measurement in <strong>both systems</strong> — 5 mm (US 8), 22 cm (8½ in), 50 g (1¾ oz). Where UK and US terms differ, both are given.</p>
+                </details>
                 <div class="book-meta">
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/></svg>Amazon</span>
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>PDF · 74 pages</span>
@@ -2038,7 +2087,7 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-sweter-z-historia">
+        <div class="book-card card glass-card" id="book-sweter-z-historia" data-lang="pl" data-topic="yarn">
             <img src="/assets/img/covers/book8.webp" alt="Sweter z historią. Sztuka drugiego życia włóczki" class="book-cover" width="420" height="630" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
@@ -2046,6 +2095,7 @@
                 <p class="book-sub">Znajdź. Rozpleć. Stwórz na nowo.</p>
                 <p class="book-lead">That grey sweater in the charity shop costs a few coins. Inside it hide several hundred metres of pure merino — and a story that doesn’t have to end.</p>
                 <p>Fine yarn gets more expensive every season, and the piles of worn clothing grow even faster. What if we looked at old sweaters differently — not as things to throw away, but as a mine of precious yarn? <em>Sweter z historią</em> is a calm, elegant step-by-step guide to the art of upcycling yarn.</p>
+                <details class="book-more"><summary>More about the book</summary>
                 <ul class="book-checklist">
                     <li>Where and how to find sweaters with a brilliant fibre content — and how to read labels, including foreign ones</li>
                     <li>How to estimate by eye how many metres of yarn a sweater will give</li>
@@ -2055,6 +2105,7 @@
                     <li>The art of visible mending, which turns a flaw into decoration</li>
                 </ul>
                 <p class="book-outro">Not another pattern collection. A story about how things carry histories — and we are their next chapter.</p>
+                </details>
                 <div class="book-meta">
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/></svg>Amazon</span>
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>PDF · 84 pages</span>
@@ -2088,7 +2139,7 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-para-drutow-powiesc">
+        <div class="book-card card glass-card" id="book-para-drutow-powiesc" data-lang="pl" data-topic="story">
             <img src="/assets/img/covers/book7.webp" alt="Para Drutów. Miejsce, w którym ludzie zostają" class="book-cover" width="420" height="595" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
@@ -2112,12 +2163,13 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-planner">
+        <div class="book-card card glass-card" id="book-planner" data-lang="pl" data-topic="story">
             <img src="/assets/img/covers/book6.webp" alt="Planner Dziewiarski PDF" class="book-cover" width="420" height="630" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
                 <h2>Planner Dziewiarski PDF — 76 stron do druku</h2>
                 <p>Your knitting story — ready to print. Instead of loose notes and calculations on the back of receipts, you have ONE PDF file that you print exactly when you need it.</p>
+                <details class="book-more"><summary>More about the book</summary>
                 <ul class="book-checklist">
                     <li>10 advanced techniques: Fair Isle, intarsia, brioche, lace, short rows, cables, magic loop, entrelac, steeking, blocking</li>
                     <li>For every technique: step-by-step instructions, swatch cards, a calculation page and a project card with a progress tracker</li>
@@ -2125,6 +2177,7 @@
                     <li>Print as much as you like — buy once, use for years</li>
                     <li>A “Mistakes and lessons” section to record what you learn</li>
                 </ul>
+                </details>
                 <div class="book-meta">
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/></svg>Amazon</span>
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>PDF · 76 pages</span>
@@ -2139,12 +2192,13 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-16-piet">
+        <div class="book-card card glass-card" id="book-16-piet" data-lang="pl" data-topic="learn">
             <img src="/assets/img/covers/book5.webp" alt="16 Pięt do Skarpetek" class="book-cover" width="420" height="630" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
                 <h2>16 Pięt do Skarpetek</h2>
                 <p>The heel is the heart of a sock. The wrong one pinches, slips and wears through. The right one makes a sock fit perfectly.</p>
+                <details class="book-more"><summary>More about the book</summary>
                 <p>This book gives you 16 proven ways to knit a heel — from the simplest to advanced. Each is described step by step, with a photo, a size table and fixes for the most common mistakes.</p>
                 <ul class="book-checklist">
                     <li>16 heels with step-by-step instructions</li>
@@ -2154,6 +2208,7 @@
                     <li>The most common mistakes and how to avoid them</li>
                     <li>A Polish–English glossary in every chapter</li>
                 </ul>
+                </details>
                 <div class="book-meta">
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/></svg>Amazon</span>
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>PDF · 139 pages</span>
@@ -2168,12 +2223,13 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-nowoczesna-baza">
+        <div class="book-card card glass-card" id="book-nowoczesna-baza" data-lang="pl" data-topic="projects">
             <img src="/assets/img/covers/book4.webp" alt="Nowoczesna Baza" class="book-cover" width="420" height="630" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
                 <h2>Nowoczesna Baza</h2>
                 <p>This book grew out of one wish — to knit things you actually wear. Not for special occasions, but for every day.</p>
+                <details class="book-more"><summary>More about the book</summary>
                 <p>“Nowoczesna Baza” is a capsule collection of 12 knitting projects that make up a coherent, minimalist set of garments and accessories.</p>
                 <ul class="book-checklist">
                     <li>Oversized sweater, button cardigan, vest, basic top</li>
@@ -2183,6 +2239,7 @@
                     <li>Clear construction diagrams and stitch charts with a legend</li>
                     <li>Size tables and practical knitting tips</li>
                 </ul>
+                </details>
                 <div class="book-meta">
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M3 4h2.2l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h7.6a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/></svg>Amazon</span>
                     <span class="book-tag"><svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>PDF · 60 pages</span>
@@ -2196,7 +2253,7 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-prosto-z-drutow">
+        <div class="book-card card glass-card" id="book-prosto-z-drutow" data-lang="pl" data-topic="projects">
             <img src="/assets/img/covers/book2.webp" alt="Prosto z drutów" class="book-cover" width="404" height="522" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
@@ -2216,7 +2273,7 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-odkryj-swoje-tworcze-moce">
+        <div class="book-card card glass-card" id="book-odkryj-swoje-tworcze-moce" data-lang="pl" data-topic="learn">
             <img src="/assets/img/covers/book1.webp" alt="Odkryj swoje twórcze moce" class="book-cover" width="401" height="522" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>
@@ -2236,7 +2293,7 @@
             </div>
         </div>
 
-        <div class="book-card card glass-card" id="book-idealna-krawedz">
+        <div class="book-card card glass-card" id="book-idealna-krawedz" data-lang="pl" data-topic="learn">
             <img src="/assets/img/covers/book3.webp" alt="Idealna krawędź na drutach" class="book-cover" width="420" height="420" loading="lazy" decoding="async">
             <div class="book-body">
                 <p class="book-lang"><img src="/assets/img/flags/pl.svg" alt="PL" width="20" height="14"> In Polish</p>

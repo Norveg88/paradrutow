@@ -78,6 +78,43 @@ const dict = lang => lang === 'en' ? dictFile('en') : { ...dictFile('en'), ...di
 // a Google zgłasza wtedy „Niepełny znak Unicode” w danych strukturalnych i sitemapie
 const cleanText = s => String(s ?? '').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]|\uFFFD/g, '');
 
+// Темы книг для фильтра на странице книг (ключи словаря books_t_<тема>)
+const BOOK_TOPICS = {
+  learn: ['dziewiarskie-dlaczego', 'knitters-whys', 'das-strick-warum', 'your-knitting-journey', '16-piet', 'idealna-krawedz', 'odkryj-swoje-tworcze-moce'],
+  projects: ['prosto-z-drutow', 'nowoczesna-baza'],
+  home: ['dom-na-drutach-faktura', 'knitted-home-texture', 'dom-na-drutach', 'knitted-home'],
+  yarn: ['sekretne-zycie-wloczki', 'secret-life-of-yarn', 'sweter-z-historia'],
+  story: ['para-drutow-powiesc', 'planner'],
+};
+
+// Страница книг: фильтр, «Подробнее» (нативный <details>, текст остаётся в HTML) и ссылка на калькулятор
+function enhanceBooks(body, lang) {
+  const d = dict(lang), langs = [];
+  const need = k => { if (d[k] === undefined) throw new Error(`${lang}.json: ${k} missing`); return d[k]; };
+  const CARD = /( {8}<div class="book-card card glass-card" id="book-([a-z0-9-]+)")(>\n[\s\S]*?\n {8}<\/div>)/g;
+  body = body.replace(CARD, (m, open, id, rest) => {
+    const topic = Object.keys(BOOK_TOPICS).find(t => BOOK_TOPICS[t].includes(id));
+    if (!topic) throw new Error(`books: add "${id}" to BOOK_TOPICS`);
+    const bl = (rest.match(/class="book-lang"><img src="\/assets\/img\/flags\/([a-z]+)\.svg"/) || [])[1];
+    if (!bl) throw new Error(`books: no language flag in "${id}"`);
+    if (!langs.includes(bl)) langs.push(bl);
+    // видно сразу: всё до первого обычного абзаца включительно; остальное до .book-meta — под «Подробнее»
+    rest = rest.replace(/(\n {16}<p>[^\n]*<\/p>)(\n[\s\S]*?)(\n {16}<div class="book-meta">)/, (x, p, more, meta) =>
+      more.length < 500 ? x : `${p}\n                <details class="book-more"><summary>${need('books_more')}</summary>${more}\n                </details>${meta}`);
+    if (topic === 'home') rest = rest.replace(/(\n {16}<div class="book-btns">[\s\S]*?\n {16}<\/div>)/, x =>
+      `${x}\n                <p class="book-calc"><a href="${pageUrl('index.html', lang)}#calc">${need('books_calc')}</a></p>`);
+    return `${open} data-lang="${bl}" data-topic="${topic}"${rest}`;
+  });
+  const btn = (v, label, on) => `<button type="button" class="bf-chip" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+  const row = (name, label, items) => `            <div class="bf-row" role="group" aria-label="${label}" data-f="${name}"><span class="bf-label">${label}</span>` +
+    btn('', need('books_f_all'), true) + items.join('') + '</div>\n';
+  const order = ['pl', 'en', 'de'].filter(l => langs.includes(l)).concat(langs.filter(l => !['pl', 'en', 'de'].includes(l)));
+  const bar = '        <div class="books-filter" id="books-filter">\n' +
+    row('lang', need('books_f_lang'), order.map(l => btn(l, `<img src="/assets/img/flags/${l}.svg" alt="${l.toUpperCase()}" width="20" height="14"> ${LANG_NAMES[l]}`, false))) +
+    row('topic', need('books_f_topic'), Object.keys(BOOK_TOPICS).map(t => btn(t, esc(need('books_t_' + t)), false))) + '        </div>\n\n';
+  return body.replace(/ {8}<div class="book-card /, m => bar + m);
+}
+
 function titleOf(item, lang) {
   const t = item.titles || {};
   return cleanText(t[lang] || t.pl || item.title);
@@ -272,8 +309,16 @@ function renderHome(html, lang) {
   }).join('\n') + `\n${ind}</div>`);
 
   const books = HOME.books[lang] || HOME.books.other;
+  // обложка ведёт сразу к карточке книги: якорь берём из текста страницы книг
+  const booksHtml = fs.readFileSync(path.join(__dirname, 'i18n-content', `books.${lang}.html`), 'utf8');
+  const anchor = img => {
+    const m = booksHtml.match(new RegExp(`id="(book-[a-z0-9-]+)">\\s*<img src="/assets/img/covers/${img}\\.webp"`));
+    if (!m) throw new Error(`home: no card for ${img} in books.${lang}.html`);
+    return m[1];
+  };
+  block('calc-book', ind => `${ind}<a class="tile-link" href="${linkTo('books.html')}#${anchor(lang === 'pl' ? 'book11' : 'book10')}">${need('calc_book')}</a>`);
   block('books', ind => `${ind}<div class="shelf">\n` + books.map(([img, title]) =>
-    `${ind}    <a href="${linkTo('books.html')}" title="${esc(title)}"><img src="/assets/img/home/${img}.webp" alt="${esc(title)}" width="300" height="450" loading="lazy" decoding="async"></a>`
+    `${ind}    <a href="${linkTo('books.html')}#${anchor(img)}" title="${esc(title)}"><img src="/assets/img/home/${img}.webp" alt="${esc(title)}" width="300" height="450" loading="lazy" decoding="async"></a>`
   ).join('\n') + `\n${ind}</div>`);
 
   // Названия роликов на всех языках — для флагов (video-langs.js), без загрузки videos.json
@@ -289,7 +334,8 @@ function renderHome(html, lang) {
 function applyContent(html, file, cfg, lang) {
   const f = path.join(__dirname, 'i18n-content', `${cfg.content}.${lang}.html`);
   if (!fs.existsSync(f)) throw new Error(`${file}: ${path.relative(ROOT, f)} missing`);
-  const body = fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\n+$/, '');
+  let body = fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\n+$/, '');
+  if (cfg.content === 'books') body = enhanceBooks(body, lang);
   const re = /(<!-- i18n:content\b.*?-->\n)[\s\S]*?(\n\s*<!-- \/i18n:content -->)/;
   if (!re.test(html)) throw new Error(`${file}: i18n:content markers not found`);
   return html.replace(re, (m, a, b) => a + body + b);
