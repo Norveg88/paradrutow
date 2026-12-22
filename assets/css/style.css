@@ -570,7 +570,7 @@ label {
     margin: 0 0 0.7rem;
 }
 .news-desc {
-    color: #bbb;
+    color: #d0c9bc;
     font-size: 1.05rem;
     line-height: 1.75;
     margin: 0 0 1.4rem;
@@ -601,6 +601,7 @@ label {
     width: auto;
     transition: border-color 0.3s, box-shadow 0.3s;
 }
+.news-input::placeholder { color: #b3ac9f; opacity: 1; }
 .news-input:focus {
     outline: none;
     border-color: var(--accent-gold);
@@ -685,6 +686,7 @@ label {
 @media (max-width: 600px) {
     .news-card { padding: 1.6rem 1.3rem; }
     .news-btn { width: 100%; }
+    footer { padding-bottom: 5.5rem; } /* место под кнопку «наверх» */
 }
 
 /* Шапка страницы: заголовок слева, кнопка подписки справа */

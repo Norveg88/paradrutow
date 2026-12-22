@@ -94,7 +94,7 @@
         .hero-proof { margin: 0 auto 1.6rem; }
         .proof-main {
             display: block; font-family: var(--font-header); font-style: italic;
-            font-size: clamp(1.2rem, 2.4vw, 1.5rem); color: var(--accent-gold); line-height: 1.35;
+            font-weight: 500; font-size: clamp(1.35rem, 2.4vw, 1.55rem); color: #e8c88a; line-height: 1.35; text-wrap: balance;
         }
         .proof-meta { display: block; margin-top: 0.45rem; color: #d0c9bc; font-size: 0.95rem; letter-spacing: 0.3px; }
         .hero-cta { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
@@ -315,14 +315,14 @@
         }
         .poem-body { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 1.6rem 4rem; }
         .poem-body p {
-            font-family: var(--font-header); font-style: italic; font-size: 1.32rem; line-height: 1.75;
-            color: #ddd5c4; margin: 0; text-align: left; white-space: nowrap;
+            font-family: var(--font-header); font-style: italic; font-weight: 500; font-size: 1.4rem; line-height: 1.7;
+            color: #f0e9da; margin: 0; text-align: left; white-space: nowrap;
         }
-        .poem-body p:last-child { color: var(--accent-gold); }
+        .poem-body p:last-child { color: #e8c88a; }
         .poem-sign { margin: 1.8rem 0 0; color: #dfa268; font-size: 1.1rem; letter-spacing: 6px; }
         @media (max-width: 860px) {
             .poem-body { grid-template-columns: 1fr; gap: 1.3rem; }
-            .poem-body p { text-align: center; font-size: 1.2rem; white-space: normal; }
+            .poem-body p { text-align: center; font-size: 1.4rem; white-space: normal; }
         }
 
         /* появление при прокрутке (класс pre ставит home.js, без JS всё видно сразу) */
