@@ -209,8 +209,8 @@
 }
 .vl-flag.is-current { border-color:var(--accent-copper); }
 .vl-auto {
-    font-size:.62rem; text-transform:uppercase; letter-spacing:.03em;
-    color:var(--accent-copper); opacity:.9;
+    font-size:.78rem; text-transform:uppercase; letter-spacing:.03em;
+    color:#dfa268;
 }
 
 /* ПОИСК ПО РОЛИКАМ */

@@ -429,13 +429,13 @@ footer {
     text-align: center;
     padding: 2rem;
     margin-top: auto;
-    font-size: 0.9rem;
+    font-size: 1rem;
     border-top: 1px solid rgba(255,255,255,0.1);
-    color: #666;
+    color: #c9c2b5;
 }
 
 footer a {
-    color: var(--accent-copper);
+    color: #dfa268;
     text-decoration: none;
 }
 
@@ -629,10 +629,12 @@ label {
 }
 .news-consent {
     display: flex;
+    flex-direction: row;
     align-items: flex-start;
     gap: 0.6rem;
-    color: #999;
-    font-size: 0.88rem;
+    color: #d0c9bc;
+    font-size: 0.95rem;
+    font-weight: 400;
     line-height: 1.6;
     font-family: var(--font-body);
     letter-spacing: 0;
@@ -649,7 +651,7 @@ label {
     cursor: pointer;
 }
 .news-consent a {
-    color: var(--accent-copper);
+    color: #dfa268;
     text-decoration: underline;
 }
 .news-trap {

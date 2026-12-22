@@ -36,7 +36,7 @@
     <meta name="twitter:description" content="Para Drutów — dziewiarstwo krok po kroku. Ponad 250 filmów, wzory PDF, książki i aplikacje WzorAI i ShiftLens. Od pierwszego oczka po żakard.">
     <meta name="twitter:image" content="https://paradrutow.com/assets/img/og-home-pl.jpg">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://paradrutow.com/#org","name":"Para Drutów","url":"https://paradrutow.com","logo":"https://paradrutow.com/assets/img/logo-512.png","description":"Dziewiarstwo krok po kroku — filmy YouTube, wzory PDF, książki oraz aplikacje WzorAI i ShiftLens.","sameAs":["https://www.youtube.com/@ParaDrutow"]},{"@type":"WebSite","@id":"https://paradrutow.com/#website","url":"https://paradrutow.com","name":"Para Drutów","inLanguage":"pl","publisher":{"@id":"https://paradrutow.com/#org"}}]}</script>
-    <link rel="stylesheet" href="/assets/css/style.css?v=18">
+    <link rel="stylesheet" href="/assets/css/style.css?v=19">
     <script defer src="/assets/js/lang.js?v=48"></script>
     <!-- Страховка: если ui.js не запустит появление карточек за 2,5 с, показать их сразу -->
     <script>setTimeout(function(){if(!window.uiReady)document.documentElement.classList.add('no-fx');},2500);</script>
@@ -45,7 +45,7 @@
     <script defer src="/assets/js/newsletter.js?v=5"></script>
     <script defer src="/assets/js/video-langs.js?v=3"></script>
     <script defer src="/assets/js/home.js?v=2"></script>
-    <link rel="stylesheet" href="/assets/css/videos-shorts.css?v=3">
+    <link rel="stylesheet" href="/assets/css/videos-shorts.css?v=6">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
         main { margin: 0 auto 2rem; }
@@ -75,11 +75,12 @@
             content: ''; position: absolute; inset: 0; z-index: -1;
             background: radial-gradient(ellipse 46% 62% at 50% 52%, rgba(8,7,6,0.72), rgba(8,7,6,0.25) 70%, transparent);
         }
+        .hero-eyebrow, .hero-sub, .hero-proof { text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 0 14px rgba(0,0,0,0.85); }
         .hero-content { padding: 2.6rem 1.4rem; max-width: 760px; }
         .hero-eyebrow {
             font-family: var(--font-header); font-weight: 600;
             font-size: 1.05rem; letter-spacing: 3px; text-transform: uppercase;
-            color: var(--accent-copper); margin: 0 0 0.4rem;
+            color: #dfa268; margin: 0 0 0.4rem;
         }
         .hero h1 {
             font-size: clamp(3rem, 8vw, 5.6rem);
@@ -95,7 +96,7 @@
             display: block; font-family: var(--font-header); font-style: italic;
             font-size: clamp(1.2rem, 2.4vw, 1.5rem); color: var(--accent-gold); line-height: 1.35;
         }
-        .proof-meta { display: block; margin-top: 0.45rem; color: #a9a294; font-size: 0.95rem; letter-spacing: 0.3px; }
+        .proof-meta { display: block; margin-top: 0.45rem; color: #d0c9bc; font-size: 0.95rem; letter-spacing: 0.3px; }
         .hero-cta { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
         .btn-gold, .btn-ghost {
             display: inline-block; font-family: var(--font-header); font-weight: 700;
@@ -118,11 +119,11 @@
             font-family: var(--font-header); font-weight: 600; color: var(--accent-gold);
             font-size: clamp(1.7rem, 3.4vw, 2.2rem); line-height: 1.2; margin: 0 0 0.35rem; border: none;
         }
-        .section-head p { color: #b5b0a6; margin: 0; font-size: 1.05rem; line-height: 1.6; max-width: 640px; }
+        .section-head p { color: #d0c9bc; margin: 0; font-size: 1.05rem; line-height: 1.6; max-width: 640px; }
         .head-links { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
         .tile-link {
             font-family: var(--font-header); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.3px;
-            color: var(--accent-copper); text-decoration: none;
+            color: #dfa268; text-decoration: none;
             border-bottom: 1px solid rgba(184,115,51,0.4); padding-bottom: 2px; transition: color 0.3s, border-color 0.3s;
         }
         .tile-link:hover { color: var(--accent-gold); border-color: var(--accent-gold); }
@@ -131,7 +132,7 @@
         .vgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; }
         .vgrid-3 { grid-template-columns: repeat(3, 1fr); }
         .vgrid .vc-title { font-size: 0.98rem; }
-        .vgrid .vl-row { font-size: 0.8rem; }
+        .vgrid .vl-row { font-size: 0.9rem; }
         @media (max-width: 1000px) { .vgrid { grid-template-columns: repeat(2, 1fr); } .vgrid-3 { grid-template-columns: repeat(3, 1fr); } }
         @media (max-width: 760px) { .vgrid-3 { grid-template-columns: 1fr; } }
         @media (max-width: 560px) {
@@ -155,10 +156,10 @@
         }
         .lvl-tab:hover { border-color: var(--accent-gold); }
         .lvl-tab[aria-selected="true"] { background: rgba(197,160,89,0.13); border-color: var(--accent-gold); box-shadow: 0 0 0 1px var(--accent-gold) inset; }
-        .lvl-dots { letter-spacing: 3px; color: var(--accent-copper); font-size: 0.8rem; }
+        .lvl-dots { letter-spacing: 3px; color: #dfa268; font-size: 0.95rem; }
         .lvl-name { font-family: var(--font-header); font-weight: 700; font-size: 1.22rem; color: var(--accent-gold); line-height: 1.2; }
         .lvl-panel[hidden] { display: none; }
-        .lvl-desc { color: #b5b0a6; margin: 0 0 1rem; font-size: 1rem; line-height: 1.6; }
+        .lvl-desc { color: #d0c9bc; margin: 0 0 1rem; font-size: 1rem; line-height: 1.6; }
         @media (max-width: 640px) {
             .lvl-tabs { grid-template-columns: 1fr; gap: 0.5rem; }
             .lvl-tab { flex-direction: row; align-items: center; gap: 0.7rem; padding: 0.7rem 1rem; }
@@ -174,10 +175,10 @@
         .short-thumb:hover img { transform: scale(1.05); }
         .short-thumb.sc-wide::before { content: ""; position: absolute; inset: -24px; background: var(--thumb) center/cover no-repeat; filter: blur(22px) brightness(0.55); }
         .short-thumb.sc-wide img { position: relative; object-fit: contain; }
+        .short-thumb::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0,0,0,0.88) 45%, rgba(0,0,0,0.96)); pointer-events: none; }
         .short-thumb span {
-            position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem 0.6rem 0.6rem;
-            background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #eee; font-size: 0.82rem; line-height: 1.35;
-            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+            position: absolute; z-index: 1; left: 0.7rem; right: 0.7rem; bottom: 0.7rem; color: #fff; font-size: 0.92rem; line-height: 1.35;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
         }
         @media (max-width: 900px) {
             .shorts-strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; }
@@ -197,7 +198,7 @@
             background: linear-gradient(to right, var(--accent-gold), var(--accent-copper));
         }
         .shop-box h3 { font-family: var(--font-header); font-weight: 700; color: var(--accent-gold); font-size: 1.45rem; margin: 0 0 0.5rem; line-height: 1.2; }
-        .shop-box p { color: #bbb; line-height: 1.6; margin: 0 0 1rem; }
+        .shop-box p { color: #d0c9bc; line-height: 1.6; margin: 0 0 1rem; }
         .shop-pattern { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 1.4rem; align-items: center; }
         .sp-cta .btn-gold { white-space: nowrap; }
         .shop-pattern img { width: 100%; height: auto; border-radius: 12px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
@@ -205,7 +206,7 @@
             display: inline-block; font-family: var(--font-header); font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px;
             text-transform: uppercase; color: #1a1408; background: var(--accent-gold); border-radius: 999px; padding: 0.15rem 0.75rem; margin-bottom: 0.7rem;
         }
-        .sp-note { font-size: 0.88rem; color: #999 !important; }
+        .sp-note { font-size: 0.88rem; color: #d0c9bc !important; }
         .sp-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
         .shelf { display: flex; gap: 0.45rem; margin: 0 0 1.1rem; padding: 0.3rem 0; }
         .shelf a { flex: 1 1 0; min-width: 0; max-width: 92px; display: block; transition: transform 0.3s; }
@@ -218,7 +219,7 @@
         .app-row:hover { background: rgba(197,160,89,0.08); }
         .app-row img { width: 58px; height: 58px; border-radius: 14px; flex-shrink: 0; }
         .app-row strong { display: block; font-family: var(--font-header); font-size: 1.2rem; color: var(--accent-gold); }
-        .app-row span { display: block; color: #bbb; font-size: 0.95rem; line-height: 1.45; }
+        .app-row span { display: block; color: #d0c9bc; font-size: 0.95rem; line-height: 1.45; }
         @media (max-width: 900px) { .shop-grid { grid-template-columns: 1fr; } }
         @media (max-width: 520px) { .shop-pattern { grid-template-columns: 1fr; } .shop-pattern img { max-width: 260px; margin: 0 auto; } }
 
@@ -228,11 +229,11 @@
         .calc-box { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.4rem 2rem; padding: 1.8rem; border: 1px solid var(--glass-border); border-radius: 18px; background: rgba(28,26,23,0.75); }
         .calc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; align-items: end; }
         .calc-units { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.2rem; border: 0; margin: 0; padding: 0; color: #e8e2d6; }
-        .calc-units legend { float: left; padding: 0; margin-right: 1.2rem; color: #b5b0a6; }
+        .calc-units legend { float: left; padding: 0; margin-right: 1.2rem; color: #d0c9bc; }
         .calc-units label { display: inline-flex; flex-direction: row; margin: 0; font-family: var(--font-body); font-weight: 400; color: #e8e2d6; align-items: center; gap: 0.4rem; min-height: 32px; cursor: pointer; }
         .calc-units input { accent-color: var(--accent-gold); width: 18px; height: 18px; margin: 0; }
         .calc-field { display: grid; gap: 0.35rem; margin: 0; font-family: var(--font-body); font-weight: 400; letter-spacing: 0; }
-        .calc-label { color: #b5b0a6; font-size: 0.98rem; line-height: 1.35; }
+        .calc-label { color: #d0c9bc; font-size: 0.98rem; line-height: 1.35; }
         .calc-u { white-space: nowrap; }
         .calc-field input { width: 100%; margin: 0; box-sizing: border-box; padding: 0.6rem 0.8rem; font: inherit; font-size: 1.1rem; color: #fff5d6; background: rgba(0,0,0,0.4); border: 1px solid rgba(197,160,89,0.4); border-radius: 10px; }
         .calc-field input:focus-visible { outline: 2px solid #e8c88a; outline-offset: 1px; }
@@ -240,10 +241,10 @@
         .calc-out { display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding: 1.3rem 1.5rem; border-radius: 14px; background: rgba(197,160,89,0.1); }
         .calc-out p { margin: 0; color: #d8cdb8; line-height: 1.4; }
         .calc-out strong { display: block; font-size: 2.6rem; line-height: 1.15; font-weight: 700; color: #e8c88a; font-variant-numeric: tabular-nums; }
-        .calc-out .calc-small { font-size: 0.95rem; color: #b5b0a6; }
+        .calc-out .calc-small { font-size: 0.95rem; color: #d0c9bc; }
         .calc-small b { margin-left: 0.4rem; color: #e8e2d6; white-space: nowrap; }
         .calc-foot { grid-column: 1 / -1; }
-        .calc-foot p { margin: 0 0 0.8rem; color: #a9a294; font-size: 0.95rem; line-height: 1.6; }
+        .calc-foot p { margin: 0 0 0.8rem; color: #d0c9bc; font-size: 0.95rem; line-height: 1.6; }
         @media (max-width: 760px) { .calc-box { grid-template-columns: 1fr; padding: 1.2rem; } }
         .yarn-promo {
             position: relative; display: grid; grid-template-columns: minmax(220px, 0.9fr) 1.1fr; gap: 2rem; align-items: center;
@@ -265,7 +266,7 @@
         .yarn-thread { stroke-dasharray: 6 7; animation: yarn-flow 6s linear infinite; }
         @keyframes yarn-flow { to { stroke-dashoffset: -130; } }
         @media (prefers-reduced-motion: reduce) { .yarn-thread { animation: none; } .yarn-promo:hover .yarn-art > g { transform: none; } }
-        .yarn-eye { font-family: var(--font-header); font-weight: 600; font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-copper); margin: 0 0 0.3rem; }
+        .yarn-eye { font-family: var(--font-header); font-weight: 600; font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; color: #dfa268; margin: 0 0 0.3rem; }
         .yarn-copy h2 { font-family: var(--font-header); font-weight: 600; font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.15; margin: 0 0 0.8rem; border: none;
             background: linear-gradient(135deg, #e8c88a 10%, #fff5d6 45%, #c5a059 70%, var(--accent-copper));
             -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
@@ -295,9 +296,9 @@
         .why-card h2 { font-family: var(--font-header); font-weight: 600; color: var(--accent-gold); font-size: 1.75rem; line-height: 1.25; margin: 0 0 1rem; }
         .why-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem 2.4rem; margin: 1.6rem 0; }
         .why-item { display: flex; align-items: flex-start; gap: 0.75rem; }
-        .why-item::before { content: '◆'; color: var(--accent-copper); font-size: 0.65rem; margin-top: 0.55rem; flex-shrink: 0; }
+        .why-item::before { content: '◆'; color: #dfa268; font-size: 0.65rem; margin-top: 0.55rem; flex-shrink: 0; }
         .why-item strong { display: block; font-family: var(--font-header); font-weight: 700; color: var(--accent-gold); font-size: 1.22rem; line-height: 1.3; margin-bottom: 0.25rem; }
-        .why-item span { display: block; color: #bbb; font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
+        .why-item span { display: block; color: #d0c9bc; font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
         @media (max-width: 760px) { .why-list { grid-template-columns: 1fr; gap: 1.1rem; } }
         .why-outro { text-align: center; font-style: italic; color: var(--accent-gold); margin: 1.6rem auto 0; max-width: 640px; font-size: 1.15rem; line-height: 1.6; text-wrap: balance; }
 
@@ -307,7 +308,7 @@
             border-top: 1px solid rgba(197,160,89,0.25); border-bottom: 1px solid rgba(197,160,89,0.25);
             background: radial-gradient(ellipse at 50% 0%, rgba(197,160,89,0.08), transparent 65%);
         }
-        .poem-eyebrow { font-family: var(--font-header); font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent-copper); font-size: 0.95rem; margin: 0 0 0.4rem; }
+        .poem-eyebrow { font-family: var(--font-header); font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #dfa268; font-size: 0.95rem; margin: 0 0 0.4rem; }
         .poem-title {
             font-family: var(--font-header); font-style: italic; font-weight: 500; color: var(--accent-gold);
             font-size: clamp(2rem, 4.5vw, 2.8rem); margin: 0 0 1.8rem; border: none; line-height: 1.15;
@@ -318,7 +319,7 @@
             color: #ddd5c4; margin: 0; text-align: left; white-space: nowrap;
         }
         .poem-body p:last-child { color: var(--accent-gold); }
-        .poem-sign { margin: 1.8rem 0 0; color: var(--accent-copper); font-size: 1.1rem; letter-spacing: 6px; }
+        .poem-sign { margin: 1.8rem 0 0; color: #dfa268; font-size: 1.1rem; letter-spacing: 6px; }
         @media (max-width: 860px) {
             .poem-body { grid-template-columns: 1fr; gap: 1.3rem; }
             .poem-body p { text-align: center; font-size: 1.2rem; white-space: normal; }
@@ -336,7 +337,7 @@
             .hero-bg { position: relative; z-index: 0; display: block; height: auto; aspect-ratio: 16 / 9; }
             .hero::after { display: none; }
             .hero-content { position: relative; z-index: 1; margin-top: 0; padding: 1.2rem 1.1rem 1.8rem; }
-            .hero-eyebrow { font-size: 0.78rem; letter-spacing: 1.2px; }
+            .hero-eyebrow { font-size: 0.9rem; letter-spacing: 1.2px; }
             .home-section { margin-bottom: 2.4rem; }
             .why-card { padding: 1.5rem; }
         }
@@ -605,7 +606,7 @@
         <!-- Почему Para Drutów -->
         <div class="why-card card">
             <h2 class="head-with-icon"><span class="head-icon head-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="13.5" r="7.6"/><path d="M5.3 8.2c2.7 1.2 5.6 4.1 6.9 6.9"/><path d="M7.7 5.4c3 2 6.4 5.4 8.4 8.4"/><path d="M14.2 6.2c1.8 1.4 3.3 3.3 4.2 5.4"/><path d="M3.3 11.6c1.3 1 2.6 2.3 3.6 3.6"/><path d="M16.6 20.4l4.4-4.4"/><path d="M19.4 14.6l2.2 2.2"/></svg></span><span data-i18n="home_why_title">Dlaczego Para drutów?</span></h2>
-            <p style="color:#bbb;margin:0 0 1rem;line-height:1.7" data-i18n="home_why_intro">Bo wierzymy, że dziewiarstwo to coś więcej niż hobby. To umiejętność, którą można rozwijać świadomie, spokojnie i z satysfakcją.</p>
+            <p style="color:#d0c9bc;margin:0 0 1rem;line-height:1.7" data-i18n="home_why_intro">Bo wierzymy, że dziewiarstwo to coś więcej niż hobby. To umiejętność, którą można rozwijać świadomie, spokojnie i z satysfakcją.</p>
             <div class="why-list">
                 <div class="why-item"><div><strong data-i18n="home_why_h1">Nauka bez presji</strong><span data-i18n="home_why_d1">Spokojne tempo i zbliżenia na druty — nawet trudny ścieg rozkładamy na proste ruchy.</span></div></div>
                 <div class="why-item"><div><strong data-i18n="home_why_h2">Wiedza z doświadczenia</strong><span data-i18n="home_why_d2">Za każdym filmem stoją lata pracy na drutach, a nie teoria z podręcznika.</span></div></div>
@@ -660,7 +661,7 @@
 <script type="application/json" id="home-video-data">{"V9vH-AbZAt4":{"title":"Magiczny sposób nabierania oczek | Elastyczny brzeg | Knitting cast on","titles":{"pl":"Magiczny sposób nabierania oczek | Elastyczny brzeg | Knitting cast on","en":"The Magic Way to Cast on | Elastic Edge | Knitting Cast On"}},"0WGzXl8PPN8":{"title":"Jak zamknąć oczka na drutach | Prosty sposób | Knitting bind off","titles":{"pl":"Jak zamknąć oczka na drutach | Prosty sposób | Knitting bind off","en":"How to bind off stitches on knitting needles | Easy way | Knitting bind off"}},"K2QY1Ud24fI":{"title":"Robótka się zawija ?| Jak zrobić równe oczka | Knitting tips","titles":{"pl":"Robótka się zawija ?| Jak zrobić równe oczka | Knitting tips","en":"Is your knitting curling? | How to get even stitches | Knitting tips"}},"nQ6KLA_zTPw":{"title":"Prosta czapka na drutach z Pinteresta 🧶 Krok po kroku dla początkujących! | Hit sezonu","titles":{"pl":"Prosta czapka na drutach z Pinteresta 🧶 Krok po kroku dla początkujących! | Hit sezonu","en":"Simple Pinterest-Inspired Knitted Beanie 🧶 Step-by-Step for Beginners! | Seasonal Hit"}},"g6OTiTDPimU":{"title":"Zrób swoje pierwsze skarpetki BEZ TRUDNEJ PIĘTY! [Krok po Kroku]\"","titles":{"pl":"Zrób swoje pierwsze skarpetki BEZ TRUDNEJ PIĘTY! [Krok po Kroku]\"","en":"Knit your first socks WITHOUT A DIFFICULT HEEL! [Step by Step]"}},"ynPlg_rP_64":{"title":"Proste KAPCIE na drutach w 1 wieczór! 🧦 [Tutorial]","titles":{"pl":"Proste KAPCIE na drutach w 1 wieczór! 🧦 [Tutorial]","en":"Simple Knitted SLIPPERS in 1 Evening! 🧦 [Tutorial]"}},"EEk3HIJJTms":{"title":"PROSTA i uniwersalna kamizelka na drutach [KROK PO KROKU]","titles":{"pl":"PROSTA i uniwersalna kamizelka na drutach [KROK PO KROKU]","en":"SIMPLE and versatile knitted vest [STEP BY STEP]"}},"weFiywLWaYw":{"title":"Niewidoczne ŁĄCZENIE na drutach! 🧶 [Poradnik krok po kroku]","titles":{"pl":"Niewidoczne ŁĄCZENIE na drutach! 🧶 [Poradnik krok po kroku]","en":"Invisible JOIN in knitting! 🧶 [Step-by-step guide]"}},"zVLrfxyxxtA":{"title":"SZALIK NA DRUTACH: Bez lewej strony! 🧶 Tutorial Double Knitting Krok po Kroku","titles":{"pl":" SZALIK NA DRUTACH: Bez lewej strony! 🧶 Tutorial Double Knitting Krok po Kroku","en":"This Luxurious Colorwork Scarf Will Transform Your Winter! ❄️ Step by Step (Double Knitting)","de":"Dieser luxuriöse Jacquard-Schal verändert deinen Winter! ❄️ Schritt für Schritt (Double Knitting)","fr":"Cette écharpe jacquard de luxe va transformer ton hiver ! ❄️ Pas à pas (Double Knitting)","es":"¡Esta bufanda de jacquard de lujo cambiará tu invierno! ❄️ Paso a paso (Double Knitting)","pt":"Este Cachecol Jacquard de Luxo Vai Transformar o Seu Inverno! ❄️ Passo a Passo (Double Knitting)"}},"lC2wKNy9VPU":{"title":"Sweter bez szwu na drutach krok po kroku | Część 1 | Piękny projekt | Knitting sweater","titles":{"pl":"Sweter bez szwu na drutach krok po kroku | Część 1 | Piękny projekt | Knitting sweater","en":"Knit a seamless sweater step by step | Part 1 | Beautiful project | Knitting sweater"}},"DKW-9wvGg50":{"title":"Idealny kardigan na drutach! Wygląda jak z butiku [TUTORIAL]","titles":{"pl":"Idealny kardigan na drutach! Wygląda jak z butiku [TUTORIAL]","en":"The Perfect Knitted Cardigan! Looks Boutique-Quality [TUTORIAL]"}},"AR2qmviQVPw":{"title":"Zjawiskowy AŻUR na lato na drutach! ☀️ [Tutorial krok po kroku]","titles":{"pl":"Zjawiskowy AŻUR na lato na drutach! ☀️ [Tutorial krok po kroku]","en":"Stunning knitted LACE for summer! ☀️ [Step-by-step tutorial]"}},"8aqA2HV6BCc":{"title":"Ten szalik się NIE ZGUBI! Ażurowy szalik z golfem i kapturem 3w1 na drutach","titles":{"pl":"Ten szalik się NIE ZGUBI! Ażurowy szalik z golfem i kapturem 3w1 na drutach","en":"This scarf WON'T GET LOST! 3-in-1 Lace Scarf with Turtleneck and Hood Knitting Tutorial","de":"Dieser Schal geht NICHT verloren! 3-in-1 Lochmuster-Schal mit Rollkragen und Kapuze gestrickt","fr":"Cette écharpe ne se PERDRA PAS ! Écharpe ajourée avec col roulé et capuche 3-en-1 aux aiguilles","es":"¡Este bufanda NO SE PERDERÁ! Bufanda calada con cuello alto y capucha 3 en 1 a las agujas","pt":"Este cachecol NÃO VAI CAIR! Cachecol rendado com gola e capuz 3 em 1 nas agulhas de tricô","it":"Questa sciarpa NON SI PERDERÀ! Sciarpa traforata 3in1 con collo alto e cappuccio ai ferri"}},"VCq9JSfnXqA":{"title":"Ażurowe mankiety na drutach, które robią cały look! 💛🧶","titles":{"pl":"Ażurowe mankiety na drutach, które robią cały look! 💛🧶","en":"Lace Cuffs on Knitting Needles that Change the Whole Look! 💛🧶","de":"Ajour-Manschetten gestrickt, die den Look komplett verändern! 💛🧶","fr":"Poignets ajourés aux aiguilles à tricoter, le détail qui change tout ! 💛🧶","es":"¡Puños calados a las agujas que cambian todo el look! 💛🧶","pt":"Punhos rendados de moher para agulhas de tricô, que mudam todo o look! 💛🧶","it":"Polsini traforati all'uncinetto, il dettaglio che cambia tutto! 💛🧶"}},"7XqpAaOtZow":{"title":"Jak zrobić [rozpinaną bluzę bomberkę z kapturem] na drutach? Krok po kroku/ HIT sezonu","titles":{"pl":"Jak zrobić [rozpinaną bluzę bomberkę z kapturem] na drutach? Krok po kroku/ HIT sezonu","en":"Boucle Hooded Bomber Jacket Knitting Tutorial | Step-by-Step Guide 🧶 Season Hit","de":"Bomberjacke mit Kapuze stricken aus Bouclé-Garn 🧶 Schritt-für-Schritt Tutorial | HIT der Saison","fr":"Bomber avec capuche aux aiguilles en fil bouclé 🧶 Tutoriel étape par étape | LE HIT de la saison","es":"Chaqueta Bomber con capucha de lana boucle 🧶 Tutorial paso a paso | EL HIT de la temporada","pt":"Bomberka com capuz em agulhas de tricô com fio boucle 🧶 Tutorial passo a passo | HIT da estação","it":"Bomber con cappuccio all'uncinetto con filato boucle 🧶 Tutorial passo dopo passo | HIT della stagion"}}}</script>
 
 <footer>
-    <p>&copy; 2026 ParaDrutow | <a href="/privacy.html" data-i18n="footer_privacy">Polityka prywatności</a></p>
+    <p>&copy; 2027 Para Drutów | <a href="/privacy.html" data-i18n="footer_privacy">Polityka prywatności</a></p>
 </footer>
 <button id="back-to-top" aria-label="Back to top">&#8679;</button>
 </body>
