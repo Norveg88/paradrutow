@@ -450,5 +450,8 @@
   "calc_out_rows": "Ferri da lavorare",
   "calc_out_width": "Larghezza dopo l’arrotondamento alla ripetizione",
   "calc_tip": "Misura il campione dopo il lavaggio e l’asciugatura, lontano dai bordi. Se il motivo non si ripete, lascia 1. Le maglie aggiuntive sono quelle di vivagno e quelle che bilanciano il motivo.",
-  "calc_book": "Per calcolare in base al tuo filato: «The Knitted Home» →"
+  "calc_book": "Per calcolare in base al tuo filato: «The Knitted Home» →",
+  "dub_title": "I nostri video imparano nuove lingue",
+  "dub_text": "Li traduciamo e li doppiamo uno a uno, con la stessa pazienza con cui si lavora maglia dopo maglia. Col tempo potrai guardarne la maggior parte in tutte le lingue del nostro sito.",
+  "dub_cta": "Iscriviti e non perderti le nuove versioni →"
 }

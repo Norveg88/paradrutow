@@ -255,3 +255,20 @@
     border: 1px solid rgba(197,160,89,0.6); border-radius: 3px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.3px;
     color: #e8c88a; line-height: 1; box-sizing: border-box;
 }
+
+/* Анонс переводов и озвучки (video.html, shorts.html) */
+.dub-note {
+    margin: 0 0 2rem; padding: 1.4rem 1.6rem;
+    border: 1px solid rgba(197,160,89,0.45); border-radius: 16px;
+    background: linear-gradient(120deg, rgba(197,160,89,0.16), rgba(40,36,30,0.55) 60%);
+}
+.dub-flags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 0.8rem; }
+.dub-flags img { width: 28px; height: 20px; object-fit: cover; border-radius: 4px; }
+.dub-title {
+    font-family: var(--font-header); font-weight: 600; font-size: 1.7rem; line-height: 1.2;
+    color: #e8c88a; margin: 0 0 0.5rem; border: none; padding: 0; text-align: left;
+}
+.dub-text { color: #d9d2c5; font-size: 1.05rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 780px; }
+.dub-cta { color: #dfa268; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.dub-cta:hover { color: #f3dcab; }
+@media (max-width: 600px) { .dub-note { padding: 1.2rem 1.1rem; } .dub-title { font-size: 1.5rem; } }

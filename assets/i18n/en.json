@@ -450,5 +450,8 @@
   "calc_out_rows": "Rows to knit",
   "calc_out_width": "Width after rounding to the repeat",
   "calc_tip": "Measure your swatch after washing and drying, away from the edges. If your pattern has no repeat, leave it at 1. Extra stitches are edge stitches and those that balance the pattern.",
-  "calc_book": "More on calculating for your own yarn: “The Knitted Home” →"
+  "calc_book": "More on calculating for your own yarn: “The Knitted Home” →",
+  "dub_title": "Our videos are learning new languages",
+  "dub_text": "We are translating and dubbing them one by one, with the same patience it takes to knit stitch by stitch. In time, you will be able to watch most of them in every language of this site.",
+  "dub_cta": "Subscribe and don’t miss the new versions →"
 }

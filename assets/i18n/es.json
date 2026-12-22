@@ -450,5 +450,8 @@
   "calc_out_rows": "Vueltas que tejer",
   "calc_out_width": "Ancho tras redondear a la repetición",
   "calc_tip": "Mide la muestra después de lavarla y secarla, lejos de los bordes. Si no hay motivo que se repita, deja 1. Los puntos adicionales son los de orillo y los que equilibran el motivo.",
-  "calc_book": "Más sobre calcular para tu propia lana: «The Knitted Home» →"
+  "calc_book": "Más sobre calcular para tu propia lana: «The Knitted Home» →",
+  "dub_title": "Nuestros vídeos aprenden nuevos idiomas",
+  "dub_text": "Los traducimos y doblamos uno a uno, con la misma paciencia con la que se teje punto a punto. Con el tiempo podrás ver la mayoría en todos los idiomas de nuestra web.",
+  "dub_cta": "Suscríbete y no te pierdas las nuevas versiones →"
 }
