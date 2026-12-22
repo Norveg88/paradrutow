@@ -5,6 +5,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
     <title data-i18n="title_home">Para Drutów — tricô: receitas, livros e vídeos</title>
     <meta name="description" content="Para Drutów — tricô passo a passo. Mais de 250 vídeos, receitas em PDF, livros e os aplicativos WzorAI e ShiftLens. Desde o primeiro ponto.">
     <meta name="keywords" content="dziewiarstwo, robótki na drutach, wzory na drutach, schematy dziewiarskie, nauka robienia na drutach, tutoriale dziewiarskie, WzorAI, ShiftLens, Para Drutów">
@@ -329,6 +330,12 @@
         .reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
         .reveal.pre { opacity: 0; transform: translateY(24px); }
         html.no-fx .reveal.pre { opacity: 1; transform: none; }
+
+        /* Телефоны и планшеты: сплошной цвет вместо градиента по буквам — часть мобильных браузеров
+           (принудительная тёмная тема) показывает такой текст прозрачным */
+        @media (max-width: 900px), (hover: none) {
+            .hero h1, .yarn-copy h2 { background: none; -webkit-text-fill-color: currentColor; color: #f3dcab; }
+        }
 
         @media (max-width: 640px) {
             main { margin: 0 auto 1rem; }
