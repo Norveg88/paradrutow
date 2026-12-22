@@ -58,7 +58,7 @@ const HOME = {
   // Полка книг: на польской главной — польские издания, на остальных — английские
   books: {
     pl:    [['book17', 'Dom na drutach. Faktura'], ['book14', 'Dziewiarskie „dlaczego”'], ['book13', 'Sekretne życie włóczki'], ['book11', 'Dom na drutach']],
-    de:    [['book16', 'Das Strick-Warum'], ['book18', 'The Knitted Home: Texture'], ['book15', 'The Knitter’s Whys'], ['book12', 'The Secret Life of Yarn']],
+    de:    [['book16', 'Das Strick-Warum'], ['book19', 'Das geheime Leben der Wolle'], ['book18', 'The Knitted Home: Texture'], ['book15', 'The Knitter’s Whys']],
     other: [['book18', 'The Knitted Home: Texture'], ['book15', 'The Knitter’s Whys'], ['book12', 'The Secret Life of Yarn'], ['book10', 'The Knitted Home']],
   },
 };
@@ -83,7 +83,7 @@ const BOOK_TOPICS = {
   learn: ['dziewiarskie-dlaczego', 'knitters-whys', 'das-strick-warum', 'your-knitting-journey', '16-piet', 'idealna-krawedz', 'odkryj-swoje-tworcze-moce'],
   projects: ['prosto-z-drutow', 'nowoczesna-baza'],
   home: ['dom-na-drutach-faktura', 'knitted-home-texture', 'dom-na-drutach', 'knitted-home'],
-  yarn: ['sekretne-zycie-wloczki', 'secret-life-of-yarn', 'sweter-z-historia'],
+  yarn: ['sekretne-zycie-wloczki', 'secret-life-of-yarn', 'das-geheime-leben-der-wolle', 'sweter-z-historia'],
   story: ['para-drutow-powiesc', 'planner'],
 };
 
