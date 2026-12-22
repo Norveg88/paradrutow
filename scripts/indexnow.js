@@ -34,7 +34,7 @@ const allowed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].tr
 
 const toUrl = (f) => {
   const name = f.replace(/\\/g, '/').replace(/^\.\//, '');
-  return name === 'index.html' ? `https://${HOST}/` : `https://${HOST}/${name}`;
+  return `https://${HOST}/${name.replace(/(^|\/)index\.html$/, '$1')}`; // en/index.html -> /en/
 };
 
 // Данные, от которых зависит содержимое страницы
