@@ -57,9 +57,9 @@ const HOME = {
   shorts: 6,
   // Полка книг: на польской главной — польские издания, на остальных — английские
   books: {
-    pl:    [['book14', 'Dziewiarskie „dlaczego”'], ['book13', 'Sekretne życie włóczki'], ['book11', 'Dom na drutach'], ['book8', 'Sweter z historią']],
-    de:    [['book16', 'Das Strick-Warum'], ['book15', 'The Knitter’s Whys'], ['book12', 'The Secret Life of Yarn'], ['book10', 'The Knitted Home']],
-    other: [['book15', 'The Knitter’s Whys'], ['book12', 'The Secret Life of Yarn'], ['book10', 'The Knitted Home'], ['book9', 'Your Knitting Journey']],
+    pl:    [['book17', 'Dom na drutach. Faktura'], ['book14', 'Dziewiarskie „dlaczego”'], ['book13', 'Sekretne życie włóczki'], ['book11', 'Dom na drutach']],
+    de:    [['book16', 'Das Strick-Warum'], ['book18', 'The Knitted Home: Texture'], ['book15', 'The Knitter’s Whys'], ['book12', 'The Secret Life of Yarn']],
+    other: [['book18', 'The Knitted Home: Texture'], ['book15', 'The Knitter’s Whys'], ['book12', 'The Secret Life of Yarn'], ['book10', 'The Knitted Home']],
   },
 };
 const OG_LOCALE = { pl: 'pl_PL', en: 'en_US', de: 'de_DE', fr: 'fr_FR', es: 'es_ES', pt: 'pt_BR', it: 'it_IT' };
