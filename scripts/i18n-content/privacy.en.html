@@ -50,13 +50,15 @@
             <ul>
                 <li><strong>Anonymous identifier (UID)</strong> — created by Firebase Authentication on first launch (anonymous sign-in, no email or password). It links your device to your pattern balance and purchases. You can find it in the app under “About”.</li>
                 <li><strong>Balance and activity</strong> — how many patterns you can still generate and the date of your last activity.</li>
-                <li><strong>Purchases</strong> — when you buy a pattern pack on Google Play: the purchase token, product ID and purchase status. We never receive payment details such as card numbers — those are handled by Google Play alone.</li>
-                <li><strong>Pattern description</strong> — the text you type, together with the technical data needed to process it. It goes to our server and to the AI model (section 2.4). Once the pattern is generated, we do not store it in our database.</li>
+                <li><strong>Purchases</strong> — when you buy a pattern pack on Google Play: the purchase token, product ID and purchase status. We never receive payment details such as card numbers — those are handled by Google Play alone. If Google refunds a pack, we deduct the unused patterns from your balance — no more than the pack contained — and record the refund date and the number of patterns deducted.</li>
+                <li><strong>Pattern description</strong> — the text you type, together with the technical data needed to process it. It goes to our server and to the AI model (section 2.4). Once the pattern is generated, we do not store it in our database. If generation fails, we keep the description and the error message for 30 days so we can find and fix the cause.</li>
+                <li><strong>Transfer code</strong> — created when you save a file to move your data to a new phone. On the server we keep only its cryptographic fingerprint, linked to your identifier, and once it is used, also the new phone's identifier and the number of patterns moved. The code moves your balance and the purchases linked to it to the new phone.</li>
                 <li><strong>Technical data</strong> — device model, system version and app error reports. Used only to improve stability.</li>
             </ul>
 
             <h3>2.2. What stays only on your phone</h3>
             <p>Generated charts, your pattern history, the names you give them, favourites, notes, your place in the row counter, calculator results and the PDF files you create are stored <strong>only on your device</strong>. We have no access to them. Deleting a pattern from the history or uninstalling the app removes them permanently. When you share a chart image or a PDF, you decide who receives it.</p>
+            <p>You can save your charts, notes and remaining patterns to a file to move them to a new phone. You choose where to save it, and we do not receive the file. Do not send it to anyone: whoever loads it takes over your unused patterns.</p>
 
             <h3>2.3. Purposes and legal bases</h3>
             <div class="table-wrap"><table>
@@ -91,6 +93,8 @@
                     <tr><td>Purchase tokens and statuses</td><td>For as long as the law requires and as needed to handle complaints</td></tr>
                     <tr><td>Google Play purchase notifications</td><td>30 days, then deleted automatically</td></tr>
                     <tr><td>Pattern descriptions</td><td>Not stored once the pattern is generated</td></tr>
+                    <tr><td>Descriptions and errors from failed pattern requests</td><td>30 days in the database, then deleted automatically; they may also appear in technical logs (last row)</td></tr>
+                    <tr><td>Code for moving to a new phone (fingerprint)</td><td>Up to 12 months from creation, then deleted automatically</td></tr>
                     <tr><td>Charts and history</td><td>Only on your device</td></tr>
                     <tr><td>Technical and diagnostic logs</td><td>Up to 90 days</td></tr>
                 </tbody>
@@ -105,7 +109,7 @@
             </ul>
 
             <h3>2.7. Deleting your data from the server</h3>
-            <p>Write to <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> and include the ID shown under “About” in the app. We will delete the data linked to it: the identifier, balance and activity date. We keep purchase records only to the extent the law requires.</p>
+            <p>Write to <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> and include the ID shown under “About” in the app. We will delete the data linked to it: the identifier, balance, activity date, transfer codes and records of failed requests. We keep purchase records only to the extent the law requires.</p>
         </div>
 
         <div class="card glass-card app-card" id="shiftlens">

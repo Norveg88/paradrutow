@@ -155,13 +155,15 @@
             <ul>
                 <li><strong>Identificador anônimo (UID)</strong> — criado pelo Firebase Authentication na primeira abertura (login anônimo, sem e-mail nem senha). Ele liga o seu aparelho ao seu saldo de receitas e às suas compras. Você o encontra no aplicativo, na seção “Sobre”.</li>
                 <li><strong>Saldo e atividade</strong> — quantas receitas você ainda pode gerar e a data da sua última atividade.</li>
-                <li><strong>Compras</strong> — ao comprar um pacote de receitas no Google Play: token de compra, identificador do produto e status da compra. Não recebemos dados de pagamento, como o número do cartão — eles são tratados exclusivamente pelo Google Play.</li>
-                <li><strong>Descrição da receita</strong> — o texto que você digita, junto com os dados técnicos necessários para processá-lo. Ele vai para o nosso servidor e para o modelo de IA (item 2.4). Depois que a receita é gerada, não o guardamos no nosso banco de dados.</li>
+                <li><strong>Compras</strong> — ao comprar um pacote de receitas no Google Play: token de compra, identificador do produto e status da compra. Não recebemos dados de pagamento, como o número do cartão — eles são tratados exclusivamente pelo Google Play. Se o Google reembolsar um pacote, descontamos do seu saldo as receitas não utilizadas — no máximo, a quantidade que o pacote continha — e registramos a data do reembolso e o número de receitas descontadas.</li>
+                <li><strong>Descrição da receita</strong> — o texto que você digita, junto com os dados técnicos necessários para processá-lo. Ele vai para o nosso servidor e para o modelo de IA (item 2.4). Depois que a receita é gerada, não o guardamos no nosso banco de dados. Se a geração falhar, guardamos a descrição e a mensagem de erro por 30 dias para encontrar e corrigir a causa.</li>
+                <li><strong>Código de transferência</strong> — criado quando você salva um arquivo para passar os seus dados para um celular novo. No servidor, guardamos apenas a impressão criptográfica dele, vinculada ao seu identificador, e, depois do uso, também o identificador do celular novo e o número de receitas transferidas. O código passa para o celular novo o seu saldo e as compras vinculadas a ele.</li>
                 <li><strong>Dados técnicos</strong> — modelo do aparelho, versão do sistema e relatórios de erro do aplicativo. Servem apenas para melhorar a estabilidade.</li>
             </ul>
 
             <h3>2.2. O que fica só no seu celular</h3>
             <p>Os gráficos gerados, o histórico de receitas, os nomes que você dá a elas, os favoritos, as anotações, a sua posição no contador de carreiras, os resultados das calculadoras e os PDFs criados ficam armazenados <strong>apenas no seu aparelho</strong>. Não temos acesso a eles. Excluir uma receita do histórico ou desinstalar o aplicativo apaga esses dados definitivamente. Quando você compartilha uma imagem do gráfico ou um PDF, é você quem decide para quem enviar.</p>
+            <p>Você pode salvar os gráficos, as anotações e as receitas restantes em um arquivo para passá-los para um celular novo. Você escolhe onde salvar, e nós não recebemos esse arquivo. Não o envie a ninguém: quem o carregar ficará com as suas receitas não utilizadas.</p>
 
             <h3>2.3. Finalidades e bases legais</h3>
             <div class="table-wrap"><table>
@@ -196,6 +198,8 @@
                     <tr><td>Tokens e status de compra</td><td>Pelo prazo exigido por lei e necessário para atender reclamações</td></tr>
                     <tr><td>Notificações de compra do Google Play</td><td>30 dias; depois são apagadas automaticamente</td></tr>
                     <tr><td>Descrições de receitas</td><td>Não são guardadas depois que a receita é gerada</td></tr>
+                    <tr><td>Descrições e erros de pedidos de receita que falharam</td><td>30 dias no banco de dados; depois são apagados automaticamente. Também podem aparecer nos registros técnicos (última linha)</td></tr>
+                    <tr><td>Código para passar para um celular novo (impressão criptográfica)</td><td>Até 12 meses após a criação; depois é apagado automaticamente</td></tr>
                     <tr><td>Gráficos e histórico</td><td>Apenas no seu aparelho</td></tr>
                     <tr><td>Registros técnicos e de diagnóstico</td><td>Até 90 dias</td></tr>
                 </tbody>
@@ -210,7 +214,7 @@
             </ul>
 
             <h3>2.7. Excluir seus dados do servidor</h3>
-            <p>Escreva para <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> informando o identificador (ID) da seção “Sobre”. Vamos excluir os dados ligados a ele: identificador, saldo e data de atividade. Os dados de compra são mantidos apenas na medida exigida por lei.</p>
+            <p>Escreva para <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> informando o identificador (ID) da seção “Sobre”. Vamos excluir os dados ligados a ele: identificador, saldo, data de atividade, códigos de transferência e registros de pedidos que falharam. Os dados de compra são mantidos apenas na medida exigida por lei.</p>
         </div>
 
         <div class="card glass-card app-card" id="shiftlens">

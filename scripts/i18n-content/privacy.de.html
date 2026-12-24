@@ -50,13 +50,15 @@
             <ul>
                 <li><strong>Anonyme Kennung (UID)</strong> — wird beim ersten Start von Firebase Authentication erzeugt (anonyme Anmeldung, ohne E-Mail und Passwort). Sie verknüpft Ihr Gerät mit Ihrem Musterguthaben und Ihren Käufen. Sie finden sie in der App unter „Über die App“.</li>
                 <li><strong>Guthaben und Aktivität</strong> — wie viele Muster Sie noch erzeugen können und das Datum Ihrer letzten Aktivität.</li>
-                <li><strong>Käufe</strong> — beim Kauf eines Musterpakets bei Google Play: Kauftoken, Produkt-ID und Kaufstatus. Zahlungsdaten wie Kartennummern erhalten wir nicht — diese verarbeitet ausschließlich Google Play.</li>
-                <li><strong>Musterbeschreibung</strong> — der Text, den Sie eingeben, zusammen mit den technischen Daten, die zu seiner Verarbeitung nötig sind. Er gelangt an unseren Server und an das KI-Modell (Abschnitt 2.4). Nach der Erstellung des Musters speichern wir ihn nicht in unserer Datenbank.</li>
+                <li><strong>Käufe</strong> — beim Kauf eines Musterpakets bei Google Play: Kauftoken, Produkt-ID und Kaufstatus. Zahlungsdaten wie Kartennummern erhalten wir nicht — diese verarbeitet ausschließlich Google Play. Erstattet Google Ihnen ein Paket, ziehen wir die nicht genutzten Muster von Ihrem Guthaben ab — höchstens so viele, wie das Paket enthielt — und speichern das Datum der Erstattung sowie die Zahl der abgezogenen Muster.</li>
+                <li><strong>Musterbeschreibung</strong> — der Text, den Sie eingeben, zusammen mit den technischen Daten, die zu seiner Verarbeitung nötig sind. Er gelangt an unseren Server und an das KI-Modell (Abschnitt 2.4). Nach der Erstellung des Musters speichern wir ihn nicht in unserer Datenbank. Schlägt die Erstellung fehl, speichern wir die Beschreibung und die Fehlermeldung 30 Tage lang, um die Ursache zu finden und zu beheben.</li>
+                <li><strong>Übertragungscode</strong> — entsteht, wenn Sie eine Datei für den Umzug auf ein neues Handy speichern. Auf dem Server speichern wir nur seinen kryptografischen Fingerabdruck, verknüpft mit Ihrer Kennung, und nach der Verwendung auch die Kennung des neuen Handys und die Zahl der übertragenen Muster. Der Code überträgt Ihr Guthaben und die damit verknüpften Käufe auf das neue Handy.</li>
                 <li><strong>Technische Daten</strong> — Gerätemodell, Systemversion und Fehlerberichte der App. Sie dienen nur der Verbesserung der Stabilität.</li>
             </ul>
 
             <h3>2.2. Was nur auf Ihrem Handy bleibt</h3>
             <p>Erzeugte Strickschriften, der Musterverlauf, die von Ihnen vergebenen Namen, Favoriten, Notizen, Ihre Position im Reihenzähler, Rechnerergebnisse und erstellte PDF-Dateien werden <strong>ausschließlich auf Ihrem Gerät</strong> gespeichert. Wir haben keinen Zugriff darauf. Wenn Sie ein Muster aus dem Verlauf löschen oder die App deinstallieren, werden sie dauerhaft entfernt. Wenn Sie ein Bild der Strickschrift oder eine PDF teilen, entscheiden Sie selbst, wer sie erhält.</p>
+            <p>Sie können Strickschriften, Notizen und Ihre restlichen Muster in einer Datei speichern, um sie auf ein neues Handy zu übertragen. Den Speicherort wählen Sie selbst; wir erhalten die Datei nicht. Geben Sie sie niemandem: Wer sie lädt, übernimmt Ihre nicht genutzten Muster.</p>
 
             <h3>2.3. Zwecke und Rechtsgrundlagen</h3>
             <div class="table-wrap"><table>
@@ -91,6 +93,8 @@
                     <tr><td>Kauftoken und Kaufstatus</td><td>So lange, wie gesetzlich vorgeschrieben und für die Bearbeitung von Reklamationen nötig</td></tr>
                     <tr><td>Kaufbenachrichtigungen von Google Play</td><td>30 Tage, danach automatisch gelöscht</td></tr>
                     <tr><td>Musterbeschreibungen</td><td>Werden nach dem Erstellen des Musters nicht gespeichert</td></tr>
+                    <tr><td>Beschreibungen und Fehler fehlgeschlagener Musteranfragen</td><td>30 Tage in der Datenbank, danach automatisch gelöscht; sie können auch in technischen Protokollen stehen (letzte Zeile)</td></tr>
+                    <tr><td>Code für den Umzug auf ein neues Handy (Fingerabdruck)</td><td>Bis zu 12 Monate ab Erstellung, danach automatisch gelöscht</td></tr>
                     <tr><td>Strickschriften und Verlauf</td><td>Nur auf Ihrem Gerät</td></tr>
                     <tr><td>Technische und Diagnoseprotokolle</td><td>Bis zu 90 Tage</td></tr>
                 </tbody>
@@ -105,7 +109,7 @@
             </ul>
 
             <h3>2.7. Löschung Ihrer Daten vom Server</h3>
-            <p>Schreiben Sie an <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> und geben Sie die ID aus dem Bereich „Über die App“ an. Wir löschen die damit verknüpften Daten: Kennung, Guthaben und Aktivitätsdatum. Kaufdaten bewahren wir nur auf, soweit das Gesetz es verlangt.</p>
+            <p>Schreiben Sie an <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> und geben Sie die ID aus dem Bereich „Über die App“ an. Wir löschen die damit verknüpften Daten: Kennung, Guthaben, Aktivitätsdatum, Übertragungscodes und Einträge zu fehlgeschlagenen Anfragen. Kaufdaten bewahren wir nur auf, soweit das Gesetz es verlangt.</p>
         </div>
 
         <div class="card glass-card app-card" id="shiftlens">

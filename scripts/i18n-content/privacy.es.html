@@ -50,13 +50,15 @@
             <ul>
                 <li><strong>Identificador anónimo (UID)</strong>: lo crea Firebase Authentication en el primer inicio (inicio de sesión anónimo, sin correo ni contraseña). Vincula tu dispositivo con tu saldo de patrones y tus compras. Lo encontrarás en la aplicación, en la sección «Acerca de».</li>
                 <li><strong>Saldo y actividad</strong>: cuántos patrones puedes generar todavía y la fecha de tu última actividad.</li>
-                <li><strong>Compras</strong>: al comprar un paquete de patrones en Google Play, el token de compra, el identificador del producto y el estado de la compra. No recibimos datos de pago como el número de tarjeta: los gestiona exclusivamente Google Play.</li>
-                <li><strong>Descripción del patrón</strong>: el texto que escribes, junto con los datos técnicos necesarios para procesarlo. Llega a nuestro servidor y al modelo de IA (apartado 2.4). Una vez generado el patrón, no lo guardamos en nuestra base de datos.</li>
+                <li><strong>Compras</strong>: al comprar un paquete de patrones en Google Play, el token de compra, el identificador del producto y el estado de la compra. No recibimos datos de pago como el número de tarjeta: los gestiona exclusivamente Google Play. Si Google te reembolsa un paquete, descontamos de tu saldo los patrones no utilizados (como máximo, los que contenía el paquete) y guardamos la fecha del reembolso y el número de patrones descontados.</li>
+                <li><strong>Descripción del patrón</strong>: el texto que escribes, junto con los datos técnicos necesarios para procesarlo. Llega a nuestro servidor y al modelo de IA (apartado 2.4). Una vez generado el patrón, no lo guardamos en nuestra base de datos. Si la generación falla, conservamos la descripción y el mensaje de error durante 30 días para encontrar y corregir la causa.</li>
+                <li><strong>Código de traspaso</strong>: se crea cuando guardas un archivo para pasar tus datos a un teléfono nuevo. En el servidor solo conservamos su huella criptográfica, vinculada a tu identificador, y, una vez usado, también el identificador del teléfono nuevo y el número de patrones traspasados. El código pasa al teléfono nuevo tu saldo y las compras vinculadas a él.</li>
                 <li><strong>Datos técnicos</strong>: modelo del dispositivo, versión del sistema e informes de errores de la aplicación. Solo sirven para mejorar la estabilidad.</li>
             </ul>
 
             <h3>2.2. Lo que se queda solo en tu teléfono</h3>
             <p>Los esquemas generados, el historial de patrones, los nombres que les pones, los favoritos, las notas, tu posición en el contador de vueltas, los resultados de las calculadoras y los PDF creados se guardan <strong>únicamente en tu dispositivo</strong>. No tenemos acceso a ellos. Si borras un patrón del historial o desinstalas la aplicación, se eliminan de forma definitiva. Cuando compartes una imagen del esquema o un PDF, decides tú a quién se lo envías.</p>
+            <p>Puedes guardar los esquemas, las notas y los patrones que te quedan en un archivo para pasarlos a un teléfono nuevo. Tú eliges dónde guardarlo y nosotros no lo recibimos. No se lo envíes a nadie: quien lo cargue se quedará con tus patrones sin usar.</p>
 
             <h3>2.3. Finalidades y bases jurídicas</h3>
             <div class="table-wrap"><table>
@@ -91,6 +93,8 @@
                     <tr><td>Tokens y estados de compra</td><td>Durante el plazo que exija la ley y el necesario para atender reclamaciones</td></tr>
                     <tr><td>Notificaciones de compra de Google Play</td><td>30 días; después se borran automáticamente</td></tr>
                     <tr><td>Descripciones de patrones</td><td>No se conservan tras generar el patrón</td></tr>
+                    <tr><td>Descripciones y errores de solicitudes de patrones fallidas</td><td>30 días en la base de datos; después se borran automáticamente. También pueden aparecer en los registros técnicos (última fila)</td></tr>
+                    <tr><td>Código para pasar a un teléfono nuevo (huella)</td><td>Hasta 12 meses desde su creación; después se borra automáticamente</td></tr>
                     <tr><td>Esquemas e historial</td><td>Solo en tu dispositivo</td></tr>
                     <tr><td>Registros técnicos y de diagnóstico</td><td>Hasta 90 días</td></tr>
                 </tbody>
@@ -105,7 +109,7 @@
             </ul>
 
             <h3>2.7. Borrar tus datos del servidor</h3>
-            <p>Escribe a <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> e indica el identificador (ID) de la sección «Acerca de». Borraremos los datos vinculados a él: identificador, saldo y fecha de actividad. Los datos de compra solo los conservamos en la medida en que lo exija la ley.</p>
+            <p>Escribe a <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> e indica el identificador (ID) de la sección «Acerca de». Borraremos los datos vinculados a él: identificador, saldo, fecha de actividad, códigos de traspaso y registros de solicitudes fallidas. Los datos de compra solo los conservamos en la medida en que lo exija la ley.</p>
         </div>
 
         <div class="card glass-card app-card" id="shiftlens">

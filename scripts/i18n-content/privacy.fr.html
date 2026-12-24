@@ -50,13 +50,15 @@
             <ul>
                 <li><strong>Identifiant anonyme (UID)</strong> — créé par Firebase Authentication au premier lancement (connexion anonyme, sans e-mail ni mot de passe). Il relie votre appareil à votre solde de motifs et à vos achats. Vous le trouverez dans l'application, rubrique « À propos ».</li>
                 <li><strong>Solde et activité</strong> — le nombre de motifs que vous pouvez encore générer et la date de votre dernière activité.</li>
-                <li><strong>Achats</strong> — lors de l'achat d'un pack de motifs sur Google Play : jeton d'achat, identifiant du produit et statut de l'achat. Nous ne recevons aucune donnée de paiement, comme un numéro de carte — elles sont traitées uniquement par Google Play.</li>
-                <li><strong>Description du motif</strong> — le texte que vous saisissez, avec les données techniques nécessaires à son traitement. Il est transmis à notre serveur et au modèle d'IA (point 2.4). Une fois le motif généré, nous ne le conservons pas dans notre base de données.</li>
+                <li><strong>Achats</strong> — lors de l'achat d'un pack de motifs sur Google Play : jeton d'achat, identifiant du produit et statut de l'achat. Nous ne recevons aucune donnée de paiement, comme un numéro de carte — elles sont traitées uniquement par Google Play. Si Google vous rembourse un pack, nous retirons de votre solde les motifs non utilisés — sans dépasser le nombre contenu dans le pack — et enregistrons la date du remboursement ainsi que le nombre de motifs retirés.</li>
+                <li><strong>Description du motif</strong> — le texte que vous saisissez, avec les données techniques nécessaires à son traitement. Il est transmis à notre serveur et au modèle d'IA (point 2.4). Une fois le motif généré, nous ne le conservons pas dans notre base de données. Si la génération échoue, nous conservons la description et le message d'erreur pendant 30 jours afin de trouver et de corriger la cause.</li>
+                <li><strong>Code de transfert</strong> — créé lorsque vous enregistrez un fichier pour passer à un nouveau téléphone. Sur le serveur, nous ne conservons que son empreinte cryptographique, liée à votre identifiant, puis, une fois le code utilisé, l'identifiant du nouveau téléphone et le nombre de motifs transférés. Le code transfère votre solde et les achats qui y sont liés vers le nouveau téléphone.</li>
                 <li><strong>Données techniques</strong> — modèle de l'appareil, version du système et rapports d'erreur de l'application. Elles servent uniquement à améliorer la stabilité.</li>
             </ul>
 
             <h3>2.2. Ce qui reste uniquement sur votre téléphone</h3>
             <p>Les grilles générées, l'historique des motifs, les noms que vous leur donnez, les favoris, les notes, votre position dans le compteur de rangs, les résultats des calculateurs et les fichiers PDF créés sont stockés <strong>uniquement sur votre appareil</strong>. Nous n'y avons pas accès. Supprimer un motif de l'historique ou désinstaller l'application les efface définitivement. Lorsque vous partagez une image de la grille ou un PDF, c'est vous qui choisissez le destinataire.</p>
+            <p>Vous pouvez enregistrer vos grilles, vos notes et vos motifs restants dans un fichier pour les transférer sur un nouveau téléphone. Vous choisissez où l'enregistrer et nous ne recevons pas ce fichier. Ne l'envoyez à personne : celui qui le charge récupère vos motifs non utilisés.</p>
 
             <h3>2.3. Finalités et bases légales</h3>
             <div class="table-wrap"><table>
@@ -91,6 +93,8 @@
                     <tr><td>Jetons et statuts d'achat</td><td>Pendant la durée exigée par la loi et nécessaire au traitement des réclamations</td></tr>
                     <tr><td>Notifications d'achat de Google Play</td><td>30 jours, puis suppression automatique</td></tr>
                     <tr><td>Descriptions de motifs</td><td>Non conservées après la génération du motif</td></tr>
+                    <tr><td>Descriptions et erreurs des demandes de motif échouées</td><td>30 jours dans la base de données, puis suppression automatique ; elles peuvent aussi figurer dans les journaux techniques (dernière ligne)</td></tr>
+                    <tr><td>Code de transfert vers un nouveau téléphone (empreinte)</td><td>Jusqu'à 12 mois après sa création, puis suppression automatique</td></tr>
                     <tr><td>Grilles et historique</td><td>Uniquement sur votre appareil</td></tr>
                     <tr><td>Journaux techniques et de diagnostic</td><td>Jusqu'à 90 jours</td></tr>
                 </tbody>
@@ -105,7 +109,7 @@
             </ul>
 
             <h3>2.7. Suppression de vos données du serveur</h3>
-            <p>Écrivez à <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> en indiquant l'identifiant (ID) affiché dans la rubrique « À propos ». Nous supprimerons les données qui y sont liées : identifiant, solde et date d'activité. Nous ne conservons les données d'achat que dans la mesure où la loi l'exige.</p>
+            <p>Écrivez à <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> en indiquant l'identifiant (ID) affiché dans la rubrique « À propos ». Nous supprimerons les données qui y sont liées : identifiant, solde, date d'activité, codes de transfert et traces des demandes échouées. Nous ne conservons les données d'achat que dans la mesure où la loi l'exige.</p>
         </div>
 
         <div class="card glass-card app-card" id="shiftlens">

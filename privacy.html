@@ -155,13 +155,15 @@
             <ul>
                 <li><strong>Anonimowy identyfikator (UID)</strong> — tworzy go usługa Firebase Authentication przy pierwszym uruchomieniu (logowanie anonimowe, bez e-maila i hasła). Łączy Twoje urządzenie z saldem wzorów i zakupami. Znajdziesz go w aplikacji, w sekcji „O aplikacji”.</li>
                 <li><strong>Saldo i aktywność</strong> — liczba wzorów, które możesz jeszcze wygenerować, oraz data ostatniej aktywności.</li>
-                <li><strong>Zakupy</strong> — przy zakupie pakietu wzorów w Google Play: token zakupu, identyfikator produktu i status zakupu. Danych płatniczych, takich jak numer karty, nie otrzymujemy — obsługuje je wyłącznie Google Play.</li>
-                <li><strong>Opis wzoru</strong> — tekst, który wpisujesz, wraz z danymi technicznymi potrzebnymi do jego przetworzenia. Trafia na nasz serwer i do modelu AI (pkt 2.4). Po wygenerowaniu wzoru nie zapisujemy go w bazie danych.</li>
+                <li><strong>Zakupy</strong> — przy zakupie pakietu wzorów w Google Play: token zakupu, identyfikator produktu i status zakupu. Danych płatniczych, takich jak numer karty, nie otrzymujemy — obsługuje je wyłącznie Google Play. Jeśli Google zwróci Ci pieniądze za pakiet, odejmiemy z salda niewykorzystane wzory — nie więcej, niż było w pakiecie — i zapiszemy datę zwrotu oraz liczbę odjętych wzorów.</li>
+                <li><strong>Opis wzoru</strong> — tekst, który wpisujesz, wraz z danymi technicznymi potrzebnymi do jego przetworzenia. Trafia na nasz serwer i do modelu AI (pkt 2.4). Po wygenerowaniu wzoru nie zapisujemy go w bazie danych. Jeśli wygenerowanie się nie uda, zapisujemy opis i treść błędu na 30 dni, aby znaleźć i naprawić przyczynę.</li>
+                <li><strong>Kod przeniesienia</strong> — powstaje, gdy zapisujesz plik do przeniesienia danych na nowy telefon. Na serwerze przechowujemy tylko jego skrót kryptograficzny, powiązany z Twoim identyfikatorem, a po użyciu także identyfikator nowego telefonu i liczbę przeniesionych wzorów. Kod przenosi na nowy telefon saldo i powiązane z nim zakupy.</li>
                 <li><strong>Dane techniczne</strong> — model urządzenia, wersja systemu i informacje o błędach aplikacji. Służą wyłącznie do poprawy stabilności.</li>
             </ul>
 
             <h3>2.2. Co zostaje tylko na Twoim telefonie</h3>
             <p>Wygenerowane schematy, historia wzorów, nadane im nazwy, ulubione, notatki, miejsce w liczniku rzędów, wyniki kalkulatorów i utworzone pliki PDF są przechowywane <strong>wyłącznie na Twoim urządzeniu</strong>. Nie mamy do nich dostępu. Usunięcie wzoru z historii albo odinstalowanie aplikacji usuwa je trwale. Gdy udostępniasz obrazek ze schematem lub plik PDF, sam decydujesz, komu go wysyłasz.</p>
+            <p>Możesz zapisać schematy, notatki i pozostałe wzory do pliku, aby przenieść je na nowy telefon. Miejsce zapisu wybierasz sam, a my tego pliku nie otrzymujemy. Nie wysyłaj go nikomu: kto go wczyta, przejmie Twoje niewykorzystane wzory.</p>
 
             <h3>2.3. Cele i podstawy prawne</h3>
             <div class="table-wrap"><table>
@@ -196,6 +198,8 @@
                     <tr><td>Tokeny i statusy zakupów</td><td>Przez okres wymagany przepisami prawa oraz potrzebny do obsługi reklamacji</td></tr>
                     <tr><td>Powiadomienia Google Play o zakupach</td><td>30 dni, potem usuwane automatycznie</td></tr>
                     <tr><td>Opisy wzorów</td><td>Nie są przechowywane po wygenerowaniu wzoru</td></tr>
+                    <tr><td>Opisy i błędy nieudanych prób wygenerowania wzoru</td><td>30 dni w bazie danych, potem usuwane automatycznie; mogą też znaleźć się w logach technicznych (ostatni wiersz)</td></tr>
+                    <tr><td>Kod przeniesienia na nowy telefon (skrót)</td><td>Do 12 miesięcy od utworzenia, potem usuwany automatycznie</td></tr>
                     <tr><td>Schematy i historia</td><td>Wyłącznie na Twoim urządzeniu</td></tr>
                     <tr><td>Logi techniczne i diagnostyczne</td><td>Do 90 dni</td></tr>
                 </tbody>
@@ -210,7 +214,7 @@
             </ul>
 
             <h3>2.7. Usunięcie danych z serwera</h3>
-            <p>Napisz na <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> i podaj identyfikator (ID) z sekcji „O aplikacji”. Usuniemy powiązane z nim dane: identyfikator, saldo i datę aktywności. Dane zakupów zachowamy tylko w zakresie, w jakim wymagają tego przepisy prawa.</p>
+            <p>Napisz na <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> i podaj identyfikator (ID) z sekcji „O aplikacji”. Usuniemy powiązane z nim dane: identyfikator, saldo, datę aktywności, kody przeniesienia i zapisy nieudanych prób. Dane zakupów zachowamy tylko w zakresie, w jakim wymagają tego przepisy prawa.</p>
         </div>
 
         <div class="card glass-card app-card" id="shiftlens">

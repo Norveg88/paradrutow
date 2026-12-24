@@ -50,13 +50,15 @@
             <ul>
                 <li><strong>Identificativo anonimo (UID)</strong>: creato da Firebase Authentication al primo avvio (accesso anonimo, senza e-mail né password). Collega il tuo dispositivo al saldo degli schemi e agli acquisti. Lo trovi nell’app, nella sezione «Informazioni».</li>
                 <li><strong>Saldo e attività</strong>: quanti schemi puoi ancora generare e la data della tua ultima attività.</li>
-                <li><strong>Acquisti</strong>: quando acquisti un pacchetto di schemi su Google Play, il token di acquisto, l’ID del prodotto e lo stato dell’acquisto. Non riceviamo mai dati di pagamento come i numeri di carta: li gestisce esclusivamente Google Play.</li>
-                <li><strong>Descrizione dello schema</strong>: il testo che scrivi, insieme ai dati tecnici necessari per elaborarlo. Viene inviato al nostro server e al modello di IA (sezione 2.4). Una volta generato lo schema, non lo conserviamo nel nostro database.</li>
+                <li><strong>Acquisti</strong>: quando acquisti un pacchetto di schemi su Google Play, il token di acquisto, l’ID del prodotto e lo stato dell’acquisto. Non riceviamo mai dati di pagamento come i numeri di carta: li gestisce esclusivamente Google Play. Se Google ti rimborsa un pacchetto, scaliamo dal saldo gli schemi non utilizzati (al massimo quanti ne conteneva il pacchetto) e registriamo la data del rimborso e il numero di schemi scalati.</li>
+                <li><strong>Descrizione dello schema</strong>: il testo che scrivi, insieme ai dati tecnici necessari per elaborarlo. Viene inviato al nostro server e al modello di IA (sezione 2.4). Una volta generato lo schema, non lo conserviamo nel nostro database. Se la generazione non riesce, conserviamo la descrizione e il messaggio di errore per 30 giorni, per trovare e correggere la causa.</li>
+                <li><strong>Codice di trasferimento</strong>: viene creato quando salvi un file per passare a un nuovo telefono. Sul server conserviamo solo la sua impronta crittografica, collegata al tuo identificativo, e, dopo l’uso, anche l’identificativo del nuovo telefono e il numero di schemi trasferiti. Il codice trasferisce sul nuovo telefono il saldo e gli acquisti collegati.</li>
                 <li><strong>Dati tecnici</strong>: modello del dispositivo, versione del sistema e segnalazioni di errore dell’app. Usati solo per migliorarne la stabilità.</li>
             </ul>
 
             <h3>2.2. Che cosa resta solo sul tuo telefono</h3>
             <p>I grafici generati, la cronologia degli schemi, i nomi che dai loro, i preferiti, le note, la posizione nel contaferri, i risultati dei calcolatori e i file PDF che crei sono conservati <strong>solo sul tuo dispositivo</strong>. Non abbiamo accesso a questi dati. Eliminando uno schema dalla cronologia o disinstallando l’app, vengono cancellati definitivamente. Quando condividi l’immagine di un grafico o un PDF, sei tu a decidere chi lo riceve.</p>
+            <p>Puoi salvare i grafici, le note e gli schemi rimasti in un file per trasferirli su un nuovo telefono. Scegli tu dove salvarlo e noi non lo riceviamo. Non inviarlo a nessuno: chi lo carica ottiene i tuoi schemi non utilizzati.</p>
 
             <h3>2.3. Finalità e basi giuridiche</h3>
             <div class="table-wrap"><table>
@@ -91,6 +93,8 @@
                     <tr><td>Token e stati degli acquisti</td><td>Per il tempo richiesto dalla legge e necessario a gestire i reclami</td></tr>
                     <tr><td>Notifiche degli acquisti su Google Play</td><td>30 giorni, poi cancellate automaticamente</td></tr>
                     <tr><td>Descrizioni degli schemi</td><td>Non conservate dopo la generazione dello schema</td></tr>
+                    <tr><td>Descrizioni ed errori delle richieste di schemi non riuscite</td><td>30 giorni nel database, poi cancellati automaticamente; possono comparire anche nei log tecnici (ultima riga)</td></tr>
+                    <tr><td>Codice per passare a un nuovo telefono (impronta)</td><td>Fino a 12 mesi dalla creazione, poi cancellato automaticamente</td></tr>
                     <tr><td>Grafici e cronologia</td><td>Solo sul tuo dispositivo</td></tr>
                     <tr><td>Log tecnici e diagnostici</td><td>Fino a 90 giorni</td></tr>
                 </tbody>
@@ -105,7 +109,7 @@
             </ul>
 
             <h3>2.7. Cancellare i tuoi dati dal server</h3>
-            <p>Scrivi a <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> indicando l’ID che trovi nella sezione «Informazioni» dell’app. Cancelleremo i dati collegati: identificativo, saldo e data di attività. Conserviamo i dati degli acquisti solo nella misura richiesta dalla legge.</p>
+            <p>Scrivi a <a href="mailto:kontakt@paradrutow.com">kontakt@paradrutow.com</a> indicando l’ID che trovi nella sezione «Informazioni» dell’app. Cancelleremo i dati collegati: identificativo, saldo, data di attività, codici di trasferimento e registrazioni delle richieste non riuscite. Conserviamo i dati degli acquisti solo nella misura richiesta dalla legge.</p>
         </div>
 
         <div class="card glass-card app-card" id="shiftlens">
